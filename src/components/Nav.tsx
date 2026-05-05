@@ -25,6 +25,9 @@ export function Nav() {
           <a href="#how-it-works" className="hover:text-amber transition-colors">
             How it works
           </a>
+          <a href="#docs" className="hover:text-amber transition-colors">
+            Docs
+          </a>
           <a href="#install" className="hover:text-amber transition-colors">
             Install
           </a>
@@ -64,6 +67,9 @@ export function Nav() {
           </a>
           <a href="#how-it-works" className="hover:text-amber transition-colors" onClick={() => setMobileOpen(false)}>
             How it works
+          </a>
+          <a href="#docs" className="hover:text-amber transition-colors" onClick={() => setMobileOpen(false)}>
+            Docs
           </a>
           <a href="#install" className="hover:text-amber transition-colors" onClick={() => setMobileOpen(false)}>
             Install
