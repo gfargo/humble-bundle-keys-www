@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# wiki clone (temporary, used during build)
+.wiki-clone/
+
+# generated data (rebuilt on every build via scripts/fetch-wiki.mjs)
+src/data/wiki.json
