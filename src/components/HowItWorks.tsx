@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { trackSectionView } from "@/lib/analytics";
 
 const steps = [
   {
@@ -44,6 +45,7 @@ export function HowItWorks() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
+          onViewportEnter={() => trackSectionView("how-it-works")}
           className="text-center mb-20"
         >
           <h2 className="font-display text-3xl md:text-5xl font-black mb-4">

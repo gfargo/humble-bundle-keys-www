@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { trackDocsClick, trackSectionView, trackExternalLink } from "@/lib/analytics";
 
 interface WikiItem {
   label: string;
@@ -46,6 +47,7 @@ export function DocsGrid({ sections, wikiUrl }: DocsGridProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
+        onViewportEnter={() => trackSectionView("docs")}
         className="text-center mb-16"
       >
         <h2 className="font-display text-3xl md:text-5xl font-black mb-4">
@@ -58,6 +60,7 @@ export function DocsGrid({ sections, wikiUrl }: DocsGridProps) {
           href={wikiUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackExternalLink(wikiUrl, "docs-wiki-overview")}
           className="inline-flex items-center gap-2 text-xs text-amber hover:text-amber-dim transition-colors"
         >
           <BookIcon />
@@ -86,6 +89,7 @@ export function DocsGrid({ sections, wikiUrl }: DocsGridProps) {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackDocsClick(section.title, item.label)}
                     className="group flex items-start gap-3 p-2 -mx-2 rounded-md hover:bg-elevated/50 transition-colors"
                   >
                     <span className="mt-0.5 text-dim group-hover:text-amber transition-colors">

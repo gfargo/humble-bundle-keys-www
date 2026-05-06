@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useState } from "react";
-
+import { trackInstallCopy, trackInstallTabSwitch, trackSectionView } from "@/lib/analytics";
 const installMethods = [
   {
     id: "uv",
@@ -30,6 +30,7 @@ export function Install() {
   const handleCopy = () => {
     const text = current.commands.join("\n");
     navigator.clipboard?.writeText(text);
+    trackInstallCopy(active as "uv" | "pip" | "pipx", "install-section");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -42,6 +43,7 @@ export function Install() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
+          onViewportEnter={() => trackSectionView("install")}
           className="text-center mb-12"
         >
           <h2 className="font-display text-3xl md:text-5xl font-black mb-4">
@@ -64,7 +66,10 @@ export function Install() {
             {installMethods.map((method) => (
               <button
                 key={method.id}
-                onClick={() => setActive(method.id)}
+                onClick={() => {
+                  setActive(method.id);
+                  trackInstallTabSwitch(method.id as "uv" | "pip" | "pipx");
+                }}
                 className={`px-5 py-3 text-xs font-medium transition-colors ${
                   active === method.id
                     ? "text-amber border-b-2 border-amber bg-elevated/50"

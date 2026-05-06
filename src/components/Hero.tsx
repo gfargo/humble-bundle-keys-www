@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { trackCTA, trackInstallCopy, trackExternalLink } from "@/lib/analytics";
 
 export function Hero() {
   return (
@@ -53,6 +54,7 @@ export function Hero() {
         >
           <a
             href="#install"
+            onClick={() => trackCTA("hero", "get-started")}
             className="group relative px-6 py-3 bg-amber text-background font-bold text-sm rounded-md overflow-hidden transition-all hover:shadow-[0_0_30px_var(--amber-glow)]"
           >
             <span className="relative z-10">Get Started</span>
@@ -62,6 +64,7 @@ export function Hero() {
             href="https://github.com/gfargo/humble-bundle-keys"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackExternalLink("https://github.com/gfargo/humble-bundle-keys", "hero-github")}
             className="px-6 py-3 border border-border-bright text-muted font-medium text-sm rounded-md hover:border-amber/50 hover:text-amber transition-all"
           >
             View on GitHub →
@@ -82,6 +85,7 @@ export function Hero() {
             aria-label="Copy install command"
             onClick={() => {
               navigator.clipboard?.writeText("pip install humble-bundle-keys");
+              trackInstallCopy("pip", "hero");
             }}
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

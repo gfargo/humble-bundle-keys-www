@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
-
+import { useEffect, useState, useRef } from "react";
+import { trackTerminalDemo, trackSectionView } from "@/lib/analytics";
 const TERMINAL_LINES = [
   { text: "$ humble-bundle-keys --browser-claim -v", type: "command" as const, delay: 0 },
   { text: "", type: "blank" as const, delay: 800 },
@@ -31,14 +31,26 @@ const TERMINAL_LINES = [
 export function TerminalDemo() {
   const [visibleLines, setVisibleLines] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
+  const trackedStart = useRef(false);
+  const trackedComplete = useRef(false);
 
   useEffect(() => {
     if (!hasStarted) return;
+
+    if (!trackedStart.current) {
+      trackTerminalDemo("started");
+      trackSectionView("terminal-demo");
+      trackedStart.current = true;
+    }
 
     const timers: NodeJS.Timeout[] = [];
     TERMINAL_LINES.forEach((line, i) => {
       const timer = setTimeout(() => {
         setVisibleLines(i + 1);
+        if (i === TERMINAL_LINES.length - 1 && !trackedComplete.current) {
+          trackTerminalDemo("completed");
+          trackedComplete.current = true;
+        }
       }, line.delay);
       timers.push(timer);
     });
