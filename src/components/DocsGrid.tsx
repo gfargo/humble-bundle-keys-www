@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
-import { trackDocsClick, trackSectionView, trackExternalLink } from "@/lib/analytics";
+import { AnimateIn } from "./AnimateIn";
+import { trackDocsClick, trackExternalLink } from "@/lib/analytics";
 
 interface WikiItem {
   label: string;
@@ -41,15 +41,7 @@ export function DocsGrid({ sections, wikiUrl }: DocsGridProps) {
 
   return (
     <>
-      {/* Section header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        onViewportEnter={() => trackSectionView("docs")}
-        className="text-center mb-16"
-      >
+      <AnimateIn trackSection="docs" className="text-center mb-16">
         <h2 className="font-display text-3xl md:text-5xl font-black mb-4">
           Documentation
         </h2>
@@ -66,48 +58,42 @@ export function DocsGrid({ sections, wikiUrl }: DocsGridProps) {
           <BookIcon />
           View full wiki on GitHub →
         </a>
-      </motion.div>
+      </AnimateIn>
 
-      {/* Docs grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {sections.map((section, sectionIdx) => (
-          <motion.div
-            key={section.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: sectionIdx * 0.1 }}
-            className="p-6 rounded-lg border border-border bg-surface/30"
-          >
-            <h3 className="text-xs font-bold text-amber uppercase tracking-wider mb-4">
-              {section.title}
-            </h3>
-            <ul className="space-y-3">
-              {section.items.map((item) => (
-                <li key={item.slug}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackDocsClick(section.title, item.label)}
-                    className="group flex items-start gap-3 p-2 -mx-2 rounded-md hover:bg-elevated/50 transition-colors"
-                  >
-                    <span className="mt-0.5 text-dim group-hover:text-amber transition-colors">
-                      <ChevronIcon />
-                    </span>
-                    <div>
-                      <span className="text-sm font-medium text-foreground group-hover:text-amber transition-colors">
-                        {item.label}
+          <AnimateIn key={section.title} delay={sectionIdx * 80}>
+            <div className="p-6 rounded-lg border border-border bg-surface/30 h-full">
+              <h3 className="text-xs font-bold text-amber uppercase tracking-wider mb-4">
+                {section.title}
+              </h3>
+              <ul className="space-y-3">
+                {section.items.map((item) => (
+                  <li key={item.slug}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackDocsClick(section.title, item.label)}
+                      className="group flex items-start gap-3 p-2 -mx-2 rounded-md hover:bg-elevated/50 transition-colors"
+                    >
+                      <span className="mt-0.5 text-dim group-hover:text-amber transition-colors">
+                        <ChevronIcon />
                       </span>
-                      <p className="text-xs text-muted mt-0.5">
-                        {item.description}
-                      </p>
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+                      <div>
+                        <span className="text-sm font-medium text-foreground group-hover:text-amber transition-colors">
+                          {item.label}
+                        </span>
+                        <p className="text-xs text-muted mt-0.5">
+                          {item.description}
+                        </p>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </AnimateIn>
         ))}
       </div>
     </>

@@ -2,6 +2,7 @@ import { Hero } from "@/components/Hero";
 import { TerminalDemo } from "@/components/TerminalDemo";
 import { Features } from "@/components/Features";
 import { HowItWorks } from "@/components/HowItWorks";
+import { OutputPreview } from "@/components/OutputPreview";
 import { Docs } from "@/components/Docs";
 import { Install } from "@/components/Install";
 import { Footer } from "@/components/Footer";
@@ -24,6 +25,7 @@ export default function Home() {
       <TerminalDemo />
       <Features />
       <HowItWorks />
+      <OutputPreview />
       <Docs />
       <Install />
       <Footer />

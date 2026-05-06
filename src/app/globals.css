@@ -41,6 +41,11 @@
   scrollbar-color: var(--border-bright) var(--bg-deep);
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
 body {
   background: var(--bg-deep);
   color: var(--text-primary);

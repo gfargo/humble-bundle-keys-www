@@ -43,5 +43,6 @@ next-env.d.ts
 # wiki clone (temporary, used during build)
 .wiki-clone/
 
-# generated data (rebuilt on every build via scripts/fetch-wiki.mjs)
+# generated data (rebuilt on every build via scripts/)
 src/data/wiki.json
+src/data/stats.json

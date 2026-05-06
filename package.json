@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/fetch-wiki.mjs",
-    "dev": "node scripts/fetch-wiki.mjs && next dev",
+    "prebuild": "node scripts/fetch-wiki.mjs && node scripts/fetch-stats.mjs",
+    "dev": "node scripts/fetch-wiki.mjs && node scripts/fetch-stats.mjs && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
