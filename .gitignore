@@ -46,3 +46,4 @@ next-env.d.ts
 # generated data (rebuilt on every build via scripts/)
 src/data/wiki.json
 src/data/stats.json
+.taste-skill/
