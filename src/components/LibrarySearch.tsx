@@ -30,9 +30,9 @@ export function LibrarySearch() {
   return (
     <section
       id="search"
-      data-chapter="stone"
+      data-chapter="dark"
       data-track="search"
-      className="frame flex min-h-[80svh] flex-col bg-bg pt-[calc(var(--header-h)+40px)] pb-16"
+      className="on-dark frame flex min-h-[80svh] flex-col bg-ink pt-[calc(var(--header-h)+40px)] pb-16 text-pale"
     >
       <h2 data-reveal className="max-w-[34ch] text-[length:var(--step-lead)] font-medium leading-snug">
         <label htmlFor="library-q">
@@ -48,7 +48,7 @@ export function LibrarySearch() {
           onChange={(e) => setQ(e.target.value)}
           spellCheck={false}
           autoComplete="off"
-          className="display peer w-full min-w-0 bg-transparent p-0 text-[length:var(--step-display)] text-ink outline-none placeholder:text-muted/50 [&::-webkit-search-cancel-button]:hidden"
+          className="display peer w-full min-w-0 bg-transparent p-0 text-[length:var(--step-display)] text-pale caret-[#8fb0ff] outline-none placeholder:text-pale-muted/60 [&::-webkit-search-cancel-button]:hidden"
           placeholder="Type here"
         />
       </div>
@@ -60,7 +60,7 @@ export function LibrarySearch() {
         className="mt-12 grid gap-10 md:grid-cols-12"
       >
         <div className="md:col-span-7 lg:col-span-6">
-          <p className="mb-3 text-muted" aria-live="polite">
+          <p className="mb-3 text-pale-muted" aria-live="polite">
             {results.length === 0
               ? "No rows match. Humble's own library search would say the same."
               : `${results.length} of ${SAMPLE_ROWS.length} rows`}
@@ -69,7 +69,7 @@ export function LibrarySearch() {
             {results.slice(0, 4).map((row) => (
               <li
                 key={row.game_title}
-                className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-0.5 bg-surface px-4 py-3 [&+&]:mt-1"
+                className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-0.5 bg-bg px-4 py-3 text-ink [&+&]:mt-1"
               >
                 <span className="font-medium">{row.game_title}</span>
                 <StatusMark status={row.key_status} />
@@ -87,19 +87,19 @@ export function LibrarySearch() {
             ))}
           </ul>
           {results.length > 4 && (
-            <p className="mt-3 text-muted">and {results.length - 4} more in the file</p>
+            <p className="mt-3 text-pale-muted">and {results.length - 4} more in the file</p>
           )}
         </div>
 
         <div className="flex flex-col justify-end gap-3 md:col-span-4 md:col-start-9 lg:col-span-3 lg:col-start-10">
-          <p className="text-muted">Try another</p>
+          <p className="text-pale-muted">Try another</p>
           <div className="flex flex-wrap gap-2 md:flex-col md:items-start md:gap-1">
             {SEARCH_EXAMPLES.map((ex) => (
               <button
                 key={ex}
                 type="button"
                 onClick={() => setQ(ex)}
-                className="min-h-11 bg-surface px-4 text-left text-[length:var(--step-body)] transition-colors hover:bg-ink hover:text-pale md:bg-transparent md:px-0 md:underline md:decoration-transparent md:underline-offset-4 md:hover:bg-transparent md:hover:text-accent md:hover:decoration-current"
+                className="min-h-11 bg-[#34332b] px-4 text-left text-[length:var(--step-body)] transition-colors hover:bg-pale hover:text-ink md:bg-transparent md:px-0 md:underline md:decoration-transparent md:underline-offset-4 md:hover:bg-transparent md:hover:text-pale md:hover:decoration-current"
                 aria-pressed={q === ex}
               >
                 {ex}

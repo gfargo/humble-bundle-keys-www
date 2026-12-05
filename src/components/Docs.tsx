@@ -36,7 +36,7 @@ export function Docs() {
       </h2>
 
       <div className="mt-24 grid grid-cols-12 gap-x-6 gap-y-16">
-        <div data-reveal className="col-span-12 self-end md:col-span-5">
+        <div data-reveal className="col-span-12 self-start md:sticky md:top-[calc(var(--header-h)+32px)] md:col-span-5">
           <figure data-ui className="bg-ink p-5 text-pale md:p-6">
             <figcaption className="sr-only">Part of the output of humble-bundle-keys --help</figcaption>
             <pre className="term">

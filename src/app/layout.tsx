@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google"; // taste-skill-ignore: mono for commands only
+import { Barlow_Condensed, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google"; // taste-skill-ignore: mono for commands only
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -8,6 +8,12 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+});
+
+const barlow = Barlow_Condensed({
+  variable: "--font-barlow",
+  subsets: ["latin"],
+  weight: ["700"],
 });
 
 // Only for literal commands and terminal output inside <pre>/<code>.
@@ -83,10 +89,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${barlow.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
         {/* Entrance animations hide content only once we know script runs. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');var d=new URLSearchParams(location.search).get('display');if(d)document.documentElement.dataset.display=d" }} />
         <StructuredData />
       </head>
       <body className="min-h-svh bg-bg text-ink font-sans antialiased">

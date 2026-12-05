@@ -10,7 +10,7 @@ const HIDDEN = "•";
  * It loops: the key arrives masked, reveals group by group, holds, moves on.
  * Without script (or with reduced motion) it shows one revealed key.
  */
-export function KeySlot({ still = false, card = false }: { still?: boolean; card?: boolean }) {
+export function KeySlot({ still = false }: { still?: boolean }) {
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(17);
 
@@ -56,25 +56,11 @@ export function KeySlot({ still = false, card = false }: { still?: boolean; card
     );
   });
 
-  if (card) {
-    return (
-      <div data-ui aria-hidden="true" className="hero-card bg-ink px-4 py-3 text-pale">
-        <p className="text-[length:var(--step-small)] text-pale-muted">{item.title}</p>
-        <p className="mt-1"><code className="term text-[1.125rem] tracking-[0.02em]">{chars}</code></p>
-        <p className="mt-1 text-[length:var(--step-small)] text-pale-muted">
-          key_status: {revealed ? "revealed" : "unrevealed"}
-        </p>
-      </div>
-    );
-  }
-
   return (
     <span className="key-slot" data-ui aria-hidden="true">
-      <span className="key-slot__inner">
       <span className="key-slot__title">{item.title}</span>
       <code className="key-slot__key">{chars}</code>
       <span className="key-slot__status">{revealed ? "key_status: revealed" : "key_status: unrevealed"}</span>
-      </span>
     </span>
   );
 }

@@ -13,8 +13,6 @@
   --accent: #2456d6;
   --accent-hover: #1b45b4;
   --accent-ink: #ffffff;
-  /* Two steps darker than the blue field: the "submerged" half of the hero. */
-  --deep: #0a1a45;
   /* Pale ink for text on the blue and the near-black fields. */
   --pale: #f4f4f2;
   --pale-muted: #cfcdc6;
@@ -26,6 +24,7 @@
   --step-display: clamp(3rem, 9.5vw, 9.4rem);
 
   --margin: clamp(20px, 2.4vw, 36px);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --header-h: 64px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -38,7 +37,6 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --color-deep: var(--deep);
   --color-pale: var(--pale);
   --color-pale-muted: var(--pale-muted);
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
@@ -94,9 +92,24 @@ body {
 
 /* Display type */
 .display {
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 0.94;
+}
+
+/* Alternative heading face, for comparison: Barlow Condensed, set in capitals. */
+html[data-display="barlow"] {
+  --font-display: var(--font-barlow), ui-sans-serif, sans-serif;
+}
+html[data-display="barlow"] .display {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
+}
+html[data-display="barlow"] .hero {
+  --f: clamp(3.25rem, 9vw, 9rem);
 }
 
 /* Literal commands and terminal output. */
@@ -159,93 +172,66 @@ body {
   text-decoration-thickness: 0.14em;
 }
 
-/* ---------- Hero: the headline across two fields ---------- */
+/* ---------- Hero: a key set into the line like a word ---------- */
 .hero {
-  --f: var(--step-display);
-  --lh: 0.86;
-  /* The seam cuts a third of the way into line two. */
-  --cut: calc(var(--f) * var(--lh) * 1.33);
-  --seam: 50svh;
-  position: relative;
-  min-height: 112svh;
-  background: var(--accent);
+  --f: clamp(2.75rem, 7.4vw, 7.25rem);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--header-h);
 }
-.hero-top {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: var(--seam);
-  background: var(--bg);
-}
-.hero-head {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--seam) - var(--cut));
+.hero-line {
+  flex: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22em;
   font-size: var(--f);
-  line-height: var(--lh);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-}
-.hero-copy {
-  display: block;
-  text-align: center;
+  line-height: 0.9;
   white-space: nowrap;
-}
-.hero-copy--top {
-  color: var(--accent);
-  clip-path: inset(0 0 calc(100% - var(--cut)) 0);
-}
-.hero-copy--deep {
-  position: absolute;
-  inset: 0;
-  color: var(--deep);
-  clip-path: inset(var(--cut) 0 0 0);
-}
-.hero-copy--deep .key-slot {
-  visibility: hidden;
+  color: var(--ink);
 }
 
-/* The live key: one line tall, sized in ems so it scales with the type. */
+/* The key: one cap-height tall, sized in ems so it scales with the type. */
 .key-slot {
-  display: inline-block;
-  vertical-align: baseline;
-  width: 2.6em;
-  height: 0.72em;
-  margin-left: 0.14em;
-  padding: 0 0.17em;
-  background: var(--ink);
-  color: var(--pale);
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: none;
+  width: 2.5em;
+  height: 0.78em;
+  padding: 0 0.16em;
+  background: var(--accent);
+  color: var(--accent-ink);
   text-align: left;
   overflow: hidden;
   letter-spacing: 0;
-  line-height: 1.1;
+  text-transform: none;
+  line-height: 1.15;
+  font-family: var(--font-bricolage), ui-sans-serif, sans-serif;
+  font-weight: 500;
 }
-.key-slot__inner {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100%;
+.key-slot > * {
+  display: block;
 }
 .key-slot__title {
-  font-weight: 500;
-  font-size: 0.1em;
-  color: var(--pale-muted);
+  font-size: max(0.13em, 13px);
+  color: #dde5fa;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .key-slot__key {
   font-family: var(--font-mono); /* taste-skill-ignore: a product key */
-  font-weight: 500;
-  font-size: 0.185em;
-  margin-top: 0.15em;
+  font-size: 0.2em;
+  margin-top: 0.12em;
   white-space: nowrap;
 }
 .key-slot__status {
-  font-weight: 500;
-  font-size: 0.09em;
-  margin-top: 0.6em;
-  color: var(--pale-muted);
+  font-size: max(0.12em, 13px);
+  margin-top: 0.45em;
+  color: #dde5fa;
 }
 .key-char {
   display: inline-block;
@@ -254,39 +240,43 @@ body {
     transform 260ms var(--ease-out);
 }
 .key-char[data-hidden="true"] {
-  opacity: 0.4;
+  opacity: 0.45;
   transform: translateY(0.12em);
 }
 
-.hero-sub {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: calc(12svh + 56px);
-  width: min(100% - 2 * var(--margin), 40rem);
+.hero-foot {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 24px;
+  padding-bottom: 40px;
 }
 
-.hero-card {
-  display: none;
-}
-
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .hero {
-    --f: 15vw;
-    --seam: 46svh;
+    --f: 17vw;
   }
-  .hero-copy .key-slot {
-    display: none;
+  .hero-line {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.14em;
+    white-space: normal;
   }
-  .hero-card {
-    display: block;
-    position: absolute;
-    left: var(--margin);
-    right: var(--margin);
-    top: calc(var(--header-h) + 28px);
+  .hero-line > .hero-word:last-child {
+    text-align: right;
   }
-  .hero-sub {
-    bottom: calc(12svh + 40px);
+  .key-slot {
+    width: 100%;
+    height: auto;
+    padding: 18px 20px;
+  }
+  .key-slot__title,
+  .key-slot__status {
+    font-size: 15px;
+  }
+  .key-slot__key {
+    font-size: clamp(18px, 5.6vw, 24px);
   }
 }
 
