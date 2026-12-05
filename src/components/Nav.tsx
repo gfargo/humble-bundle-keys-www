@@ -2,182 +2,122 @@
 
 import { useEffect, useState } from "react";
 import stats from "@/data/stats.json";
-import { trackExternalLink } from "@/lib/analytics";
+import { trackCTA } from "@/lib/analytics";
 
 const NAV_ITEMS = [
-  { href: "#features", label: "Features" },
+  { href: "#search", label: "Try it" },
+  { href: "#features", label: "What you get" },
   { href: "#how-it-works", label: "How it works" },
-  { href: "#output", label: "Output" },
   { href: "#docs", label: "Docs" },
-  { href: "#install", label: "Install" },
 ];
 
+type Chapter = "stone" | "surface" | "blue" | "dark";
+
+const CHAPTER_STYLE: Record<Chapter, { bg: string; fg: string; btnBg: string; btnFg: string }> = {
+  stone: { bg: "var(--bg)", fg: "var(--ink)", btnBg: "var(--accent)", btnFg: "var(--accent-ink)" },
+  surface: { bg: "var(--surface)", fg: "var(--ink)", btnBg: "var(--accent)", btnFg: "var(--accent-ink)" },
+  blue: { bg: "var(--accent)", fg: "#ffffff", btnBg: "var(--pale)", btnFg: "var(--accent)" },
+  dark: { bg: "var(--ink)", fg: "var(--pale)", btnBg: "var(--accent)", btnFg: "var(--accent-ink)" },
+};
+
+/**
+ * A plain bar: wordmark, a few links, one action. It takes the colours of the
+ * chapter passing beneath it, so the page's fields carry on under the header.
+ */
 export function Nav() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-
-  // Intersection observer for active section highlighting
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) =>
-      document.querySelector(item.href)
-    ).filter(Boolean) as Element[];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`);
-          }
-        }
-      },
-      { threshold: 0.3, rootMargin: "-80px 0px -40% 0px" }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  const starCount = stats.github?.stars;
+  const [open, setOpen] = useState(false);
+  const [chapter, setChapter] = useState<Chapter>("stone");
   const version = stats.pypi?.version;
 
+  useEffect(() => {
+    let frame = 0;
+    const probe = 32;
+    const update = () => {
+      frame = 0;
+      const nodes = document.querySelectorAll<HTMLElement>("[data-chapter]");
+      let current: Chapter = "stone";
+      nodes.forEach((node) => {
+        const r = node.getBoundingClientRect();
+        if (r.top <= probe && r.bottom > probe) current = node.dataset.chapter as Chapter;
+      });
+      setChapter(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const c = CHAPTER_STYLE[chapter];
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2 group">
-          <span className="text-amber font-bold text-sm tracking-tight glow-amber">
-            $
-          </span>
-          <span className="text-foreground font-medium text-sm">
-            humble-bundle-keys
-          </span>
-          {version && (
-            <span className="hidden sm:inline text-[10px] text-dim px-1.5 py-0.5 rounded border border-border bg-surface">
-              v{version}
-            </span>
-          )}
+    <header
+      className="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
+      style={{ background: c.bg, color: c.fg }}
+    >
+      <div className="frame flex h-16 items-center justify-between gap-6">
+        <a href="#top" className="whitespace-nowrap font-semibold tracking-tight">
+          humble-bundle-keys
         </a>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-6 text-xs text-muted">
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`transition-colors ${
-                activeSection === item.href
-                  ? "text-amber"
-                  : "hover:text-amber"
-              }`}
-            >
+            <a key={item.href} href={item.href} className="navlink">
               {item.label}
             </a>
           ))}
           <a
-            href="https://pypi.org/project/humble-bundle-keys/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackExternalLink("https://pypi.org/project/humble-bundle-keys/", "nav-pypi")}
-            className="flex items-center gap-1.5 hover:text-amber transition-colors"
+            href="#install"
+            onClick={() => trackCTA("nav", "install")}
+            className="btn transition-colors duration-300"
+            style={{ background: c.btnBg, color: c.btnFg }}
           >
-            <PyPIIcon />
-            PyPI
+            Install{version ? ` ${version}` : ""}
           </a>
-          <a
-            href="https://github.com/gfargo/humble-bundle-keys"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackExternalLink("https://github.com/gfargo/humble-bundle-keys", "nav-github")}
-            className="flex items-center gap-1.5 hover:text-amber transition-colors"
+        </nav>
+
+        <div className="flex items-center gap-3 lg:hidden">
+          <button
+            type="button"
+            className="min-h-12 px-2 font-medium"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
           >
-            <GitHubIcon />
-            {starCount != null && starCount > 0 ? (
-              <span className="flex items-center gap-1">
-                <span>{starCount}</span>
-                <StarIcon />
-              </span>
-            ) : (
-              "GitHub"
-            )}
+            {open ? "Close" : "Menu"}
+          </button>
+          <a
+            href="#install"
+            onClick={() => trackCTA("nav-mobile", "install")}
+            className="btn transition-colors duration-300"
+            style={{ background: c.btnBg, color: c.btnFg }}
+          >
+            Install
           </a>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          className="md:hidden text-muted hover:text-amber transition-colors"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle navigation"
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path
-              d="M3 5h14M3 10h14M3 15h14"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-        </button>
       </div>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md px-6 py-4 flex flex-col gap-3 text-sm text-muted">
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="frame flex flex-col pb-6 text-2xl font-medium lg:hidden"
+          style={{ background: c.bg }}
+        >
           {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`transition-colors ${
-                activeSection === item.href ? "text-amber" : "hover:text-amber"
-              }`}
-              onClick={() => setMobileOpen(false)}
-            >
+            <a key={item.href} href={item.href} className="py-2" onClick={() => setOpen(false)}>
               {item.label}
             </a>
           ))}
-          <a
-            href="https://pypi.org/project/humble-bundle-keys/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-amber transition-colors"
-          >
-            <PyPIIcon />
-            PyPI
-          </a>
-          <a
-            href="https://github.com/gfargo/humble-bundle-keys"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-amber transition-colors"
-          >
-            <GitHubIcon />
-            GitHub
-          </a>
-        </div>
+        </nav>
       )}
-    </nav>
-  );
-}
-
-function GitHubIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-    </svg>
-  );
-}
-
-function StarIcon() {
-  return (
-    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-    </svg>
-  );
-}
-
-function PyPIIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 17l6-6-6-6" />
-      <path d="M12 19h8" />
-    </svg>
+    </header>
   );
 }

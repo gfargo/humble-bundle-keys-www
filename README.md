@@ -2,7 +2,7 @@
 
 Marketing / landing page for [humble-bundle-keys](https://github.com/gfargo/humble-bundle-keys).
 
-Built with Next.js 16, Tailwind CSS 4, and Motion (Framer Motion).
+Built with Next.js 16 and Tailwind CSS 4.
 
 ## Development
 
@@ -28,6 +28,5 @@ Deploy to Vercel, Netlify, or any static host that supports Next.js.
 - Next.js 16 (App Router)
 - TypeScript
 - Tailwind CSS 4
-- Motion (animations)
-- JetBrains Mono + Playfair Display (fonts via next/font)
+- Bricolage Grotesque, with JetBrains Mono for commands only (fonts via next/font)
 - pnpm (package manager)

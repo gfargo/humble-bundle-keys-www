@@ -1,96 +1,85 @@
-import stats from "@/data/stats.json";
+"use client";
 
+import stats from "@/data/stats.json";
+import { trackExternalLink } from "@/lib/analytics";
+
+const REPO = "https://github.com/gfargo/humble-bundle-keys";
+
+const LINKS = [
+  { href: REPO, label: "GitHub" },
+  { href: "https://pypi.org/project/humble-bundle-keys/", label: "PyPI" },
+  { href: `${REPO}/issues`, label: "Issues" },
+  { href: `${REPO}/blob/main/CHANGELOG.md`, label: "Changelog" },
+  { href: `${REPO}/blob/main/LICENSE`, label: "MIT licence" },
+];
+
+/** The name returns at full width, on the blue field, as the way in. */
 export function Footer() {
   const version = stats.pypi?.version;
   const downloads = stats.pypi?.downloads;
   const stars = stats.github?.stars;
+  const facts = [
+    version && `Version ${version}`,
+    downloads ? `${Number(downloads).toLocaleString("en-US")} downloads last month` : null,
+    stars ? `${stars} ${stars === 1 ? "star" : "stars"} on GitHub` : null,
+  ].filter(Boolean);
 
   return (
-    <footer className="border-t border-border py-12 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex flex-col items-center md:items-start gap-2">
-          <div className="flex items-center gap-2">
-            <span className="text-amber font-bold text-sm glow-amber">$</span>
-            <span className="text-foreground font-medium text-sm">
-              humble-bundle-keys
-            </span>
-            {version && (
-              <span className="text-[10px] text-dim px-1.5 py-0.5 rounded border border-border bg-surface">
-                v{version}
-              </span>
-            )}
-          </div>
-          <p className="text-dim text-xs">
-            Not affiliated with or endorsed by Humble Bundle.
+    <footer
+      data-chapter="blue"
+      className="on-blue frame flex min-h-[90svh] flex-col justify-between gap-24 bg-accent pt-[calc(var(--header-h)+32px)] pb-8 text-pale"
+    >
+      <div className="grid grid-cols-12 gap-6">
+        <div className="col-span-12 flex flex-col gap-2 md:col-span-7">
+          <p>{facts.join(" · ")}</p>
+          <p className="max-w-[56ch] text-pale-muted">
+            Not affiliated with or endorsed by Humble Bundle. It automates browser actions you could
+            do yourself; automated access may be against Humble&apos;s Terms of Service, so use it at
+            your own risk.
           </p>
         </div>
-
-        {/* Stats badges */}
-        {(downloads || stars != null) && (
-          <div className="flex items-center gap-4 text-[10px] text-dim">
-            {stars != null && stars > 0 && (
-              <span className="flex items-center gap-1">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" className="text-amber/60">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-                {stars} stars
-              </span>
-            )}
-            {downloads != null && downloads > 0 && (
-              <span className="flex items-center gap-1">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-green/60">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                {Number(downloads).toLocaleString()}/month
-              </span>
-            )}
-          </div>
-        )}
-
-        <div className="flex items-center gap-6 text-xs text-muted">
-          <a
-            href="https://github.com/gfargo/humble-bundle-keys"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-amber transition-colors"
-          >
-            GitHub
+        <p className="col-span-12 md:col-span-3 md:col-start-10 md:text-right">
+          <a href="#top" className="link">
+            Back to the top
           </a>
-          <a
-            href="https://pypi.org/project/humble-bundle-keys/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-amber transition-colors"
-          >
-            PyPI
-          </a>
-          <a
-            href="https://github.com/gfargo/humble-bundle-keys/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-amber transition-colors"
-          >
-            Issues
-          </a>
-          <a
-            href="https://github.com/gfargo/humble-bundle-keys/blob/main/LICENSE"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-amber transition-colors"
-          >
-            MIT License
-          </a>
-        </div>
+        </p>
       </div>
 
-      <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-border/50 text-center">
-        <p className="text-dim text-[10px] font-mono leading-relaxed max-w-lg mx-auto">
-          This tool automates browser actions you could perform yourself.
-          Automated access may be against Humble&apos;s Terms of Service — use at your own risk.
-          Never redeems keys outside humblebundle.com.
-        </p>
+      <div>
+        <a
+          href={REPO}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackExternalLink(REPO, "footer-name")}
+          className="display block text-[9.4vw] leading-[0.9] tracking-[-0.05em] sm:text-[length:var(--step-display)] transition-colors hover:text-deep"
+        >
+          humble-bundle-keys
+        </a>
+
+        <div className="mt-10 grid gap-4 text-[length:var(--step-small)] md:grid-cols-3">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {LINKS.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackExternalLink(l.href, `footer-${l.label}`)}
+                  className="link"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="md:text-center">
+            Made by{" "}
+            <a href="https://github.com/gfargo" target="_blank" rel="noopener noreferrer" className="link">
+              gfargo
+            </a>
+          </p>
+          <p className="md:text-right">Python 3.10+ on Windows, macOS and Linux</p>
+        </div>
       </div>
     </footer>
   );

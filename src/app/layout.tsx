@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google"; // taste-skill-ignore: mono for commands only
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -89,7 +89,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <StructuredData />
       </head>
-      <body className="min-h-screen bg-bg text-ink font-sans antialiased">
+      <body className="min-h-svh bg-bg text-ink font-sans antialiased">
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
         <Analytics />
