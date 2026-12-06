@@ -50,7 +50,7 @@ export function Desktop() {
           height={800}
           priority
           sizes="(min-width: 1024px) 75vw, 100vw"
-          alt="The Humble Bundle Keys window: an Export my keys button, a list of keys expiring soon with Pentiment due in 9 days, and a table of the whole library with revealed, unrevealed and expired counts."
+          alt="The Humble Bundle Keys window after an export: 12 keys saved, Pentiment first in Expiring soon with 9 days left, and the whole library in a table with 6 revealed, 4 unrevealed and 2 expired."
           className="w-full border border-[#1b45b4] shadow-[0_30px_80px_-30px_rgba(10,20,60,0.6)] lg:w-[75%]"
         />
         <figcaption className="mt-3 text-[length:var(--step-small)] text-pale-muted">
@@ -71,7 +71,7 @@ export function Desktop() {
             <li>
               <h3 className="display text-[length:var(--step-lead)] leading-none">The whole library</h3>
               <p className="mt-2 max-w-[40ch]">
-                Filter by title or bundle, sort any column, count by status. Keys stay in the CSV and
+                Search titles and bundles, sort any column, filter by status. Keys stay in the CSV and
                 never show on screen.
               </p>
             </li>
@@ -80,8 +80,9 @@ export function Desktop() {
                 Reveal a Choice month
               </h3>
               <p className="mt-2 max-w-[40ch]">
-                Pick a month and the app opens it in a browser window and reveals what&apos;s left,
-                after you confirm. Revealing uses up the claim, so it always asks first.
+                Pick a month and the app first asks, naming the month and how many keys, with Keep
+                hidden as the default. Only then does a browser window open and reveal what&apos;s
+                left. A revealed key can&apos;t be hidden again.
               </p>
             </li>
           </ul>
@@ -96,7 +97,7 @@ export function Desktop() {
             width={1080}
             height={800}
             sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw"
-            alt="The same window filtered to the 9 unrevealed keys, with May 2025 chosen in the Reveal a Choice month panel."
+            alt="The same window filtered to the 4 unrevealed keys, with May 2025 picked in the Reveal a Choice month panel because its key expires first."
             className="w-full border border-[#1b45b4] shadow-[0_30px_80px_-30px_rgba(10,20,60,0.6)]"
           />
           <figcaption className="mt-3 text-[length:var(--step-small)] text-pale-muted">
