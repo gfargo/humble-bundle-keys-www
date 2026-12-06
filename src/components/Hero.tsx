@@ -28,10 +28,22 @@ export function Hero() {
           </span>
         </p>
         <div className="col-span-12 md:col-span-5 md:justify-self-end lg:col-span-2 lg:col-start-11">
-          <a href="#desktop" className="btn h-14 w-full md:w-auto">
+          <a
+            href="#desktop"
+            data-event="cta_click"
+            data-event-location="hero"
+            data-event-variant="desktop-app"
+            className="btn h-14 w-full md:w-auto"
+          >
             Get the app
           </a>
-          <a href="#install" className="link mt-3 block whitespace-nowrap text-center md:text-right">
+          <a
+            href="#install"
+            data-event="cta_click"
+            data-event-location="hero"
+            data-event-variant="command-line"
+            className="link mt-3 block whitespace-nowrap text-center md:text-right"
+          >
             or use the command line
           </a>
         </div>

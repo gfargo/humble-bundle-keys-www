@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { trackInstallCopy, trackInstallTabSwitch } from "@/lib/analytics";
-
-type Method = "uv" | "pip" | "pipx";
+import { trackInstallCopy, trackInstallTabSwitch, type InstallMethod as Method } from "@/lib/analytics";
 
 const METHODS: { id: Method; label: string; commands: string[] }[] = [
   { id: "uv", label: "uv", commands: ["uv tool install humble-bundle-keys"] },
@@ -29,7 +27,7 @@ export function Install() {
     } catch {
       // Clipboard refused: the commands are on screen to select by hand.
     }
-    trackInstallCopy(active, "install-section");
+    trackInstallCopy(active, "install");
   };
 
   return (
@@ -54,7 +52,13 @@ export function Install() {
             <code className="term text-[0.8em]">playwright install chromium</code> once). Start with{" "}
             <code className="term text-[0.8em]">--dry-run -v</code> for a preview that changes nothing.
             Rather not use a terminal?{" "}
-            <a href="#desktop" className="link">
+            <a
+              href="#desktop"
+              data-event="cta_click"
+              data-event-location="install"
+              data-event-variant="desktop-app"
+              className="link"
+            >
               Get the desktop app
             </a>
             .

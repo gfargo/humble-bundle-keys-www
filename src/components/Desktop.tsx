@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { trackDownload, type DesktopPlatform } from "@/lib/analytics";
+import type { DesktopPlatform } from "@/lib/analytics";
 
 const RELEASES = "https://github.com/gfargo/humble-bundle-keys/releases/latest";
 
@@ -117,7 +115,8 @@ export function Desktop() {
             href={RELEASES}
             data-reveal
             style={{ ["--i" as string]: i }}
-            onClick={() => trackDownload(p.id)}
+            data-event="desktop_download"
+            data-event-platform={p.id}
             className="group col-span-12 flex min-h-28 flex-col justify-between gap-4 bg-pale p-5 text-accent transition-colors hover:bg-white md:col-span-4"
           >
             <span className="flex items-baseline justify-between gap-4">
