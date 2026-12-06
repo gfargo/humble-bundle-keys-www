@@ -1,104 +1,96 @@
 "use client";
 
 import { useState } from "react";
-import { AnimateIn } from "./AnimateIn";
 import { trackInstallCopy, trackInstallTabSwitch } from "@/lib/analytics";
 
-const installMethods = [
-  {
-    id: "uv",
-    label: "uv (recommended)",
-    commands: ["uv tool install humble-bundle-keys", "playwright install chromium"],
-  },
-  {
-    id: "pip",
-    label: "pip",
-    commands: ["pip install humble-bundle-keys", "playwright install chromium"],
-  },
-  {
-    id: "pipx",
-    label: "pipx",
-    commands: ["pipx install humble-bundle-keys", "playwright install chromium"],
-  },
+type Method = "uv" | "pip" | "pipx";
+
+const METHODS: { id: Method; label: string; commands: string[] }[] = [
+  { id: "uv", label: "uv", commands: ["uv tool install humble-bundle-keys", "playwright install chromium"] },
+  { id: "pip", label: "pip", commands: ["pip install humble-bundle-keys", "playwright install chromium"] },
+  { id: "pipx", label: "pipx", commands: ["pipx install humble-bundle-keys", "playwright install chromium"] },
 ];
 
+/**
+ * The close, with the page's colours flipped: ink becomes the ground. The
+ * hero's line returns with the deadline in it, and the two install commands
+ * sit on the baseline with one button that copies them.
+ */
 export function Install() {
-  const [active, setActive] = useState("uv");
+  const [active, setActive] = useState<Method>("uv");
   const [copied, setCopied] = useState(false);
+  const current = METHODS.find((m) => m.id === active)!;
 
-  const current = installMethods.find((m) => m.id === active)!;
-
-  const handleCopy = () => {
-    const text = current.commands.join("\n");
-    navigator.clipboard?.writeText(text);
-    trackInstallCopy(active as "uv" | "pip" | "pipx", "install-section");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copy = async () => {
+    try {
+      await navigator.clipboard?.writeText(current.commands.join("\n"));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard refused: the commands are on screen to select by hand.
+    }
+    trackInstallCopy(active, "install-section");
   };
 
   return (
-    <section id="install" className="relative py-32 px-6">
-      <div className="max-w-3xl mx-auto">
-        <AnimateIn trackSection="install" className="text-center mb-12">
-          <h2 className="font-display text-3xl md:text-5xl font-black mb-4">
-            Ready to extract?
-          </h2>
-          <p className="text-muted text-sm max-w-md mx-auto">
-            Requires Python 3.10+ and Chromium. Two commands and you&apos;re running.
+    <section
+      id="install"
+      data-chapter="dark"
+      data-track="install"
+      className="on-dark frame flex min-h-[90svh] flex-col justify-between gap-16 bg-ink pt-[calc(var(--header-h)+96px)] pb-10 text-pale"
+      aria-labelledby="install-title"
+    >
+      <h2 id="install-title" data-reveal className="display text-[length:var(--step-display)] leading-[0.9]">
+        Every key,
+        <br />
+        before expiry.
+      </h2>
+
+      <div className="grid grid-cols-12 items-end gap-x-6 gap-y-8">
+        <div data-reveal className="col-span-12 md:col-span-7 lg:col-span-6">
+          <p className="max-w-[44ch] text-[length:var(--step-lead)] leading-snug">
+            Free and open source under the MIT licence. Needs Python 3.10 or newer. Start with{" "}
+            <code className="term text-[0.8em]">--dry-run -v</code> for a preview that changes nothing.
           </p>
-        </AnimateIn>
 
-        <AnimateIn delay={150}>
-          <div className="rounded-xl border border-border-bright overflow-hidden bg-surface">
-            {/* Tabs */}
-            <div className="flex border-b border-border">
-              {installMethods.map((method) => (
-                <button
-                  key={method.id}
-                  onClick={() => {
-                    setActive(method.id);
-                    trackInstallTabSwitch(method.id as "uv" | "pip" | "pipx");
-                  }}
-                  className={`px-5 py-3 text-xs font-medium transition-colors ${
-                    active === method.id
-                      ? "text-amber border-b-2 border-amber bg-elevated/50"
-                      : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  {method.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Code block */}
-            <div className="relative p-6 font-mono text-sm">
-              {current.commands.map((cmd, i) => (
-                <div key={i} className="flex items-center gap-2 leading-8">
-                  <span className="text-amber select-none">$</span>
-                  <span className="text-foreground">{cmd}</span>
-                </div>
-              ))}
-
+          <div className="mt-8 flex gap-6" role="group" aria-label="Package manager">
+            {METHODS.map((m) => (
               <button
-                onClick={handleCopy}
-                className="absolute top-4 right-4 px-3 py-1.5 rounded-md border border-border text-xs text-muted hover:text-amber hover:border-amber/50 transition-all"
-                aria-label="Copy commands"
+                key={m.id}
+                type="button"
+                aria-pressed={active === m.id}
+                onClick={() => {
+                  setActive(m.id);
+                  trackInstallTabSwitch(m.id);
+                }}
+                className={`min-h-11 underline-offset-[6px] transition-colors ${
+                  active === m.id
+                    ? "font-medium text-pale underline decoration-2"
+                    : "text-pale-muted hover:text-pale"
+                }`}
               >
-                {copied ? "Copied!" : "Copy"}
+                {m.label}
               </button>
-            </div>
+            ))}
           </div>
-        </AnimateIn>
+          <pre className="term mt-3 overflow-hidden whitespace-pre-wrap break-words bg-[#34332b] p-5 text-[0.875rem] text-pale">
+            {current.commands.map((c) => (
+              <span key={c} className="block">
+                <span className="select-none text-pale-muted">$ </span>
+                {c}
+              </span>
+            ))}
+          </pre>
+        </div>
 
-        <AnimateIn delay={300} className="mt-8 text-center">
-          <p className="text-dim text-xs">
-            First run? Use{" "}
-            <code className="px-1.5 py-0.5 rounded bg-surface border border-border text-amber-dim">
-              --dry-run -v
-            </code>{" "}
-            for a safe read-only preview before anything mutates.
+        <div data-reveal style={{ ["--i" as string]: 1 }} className="col-span-12 md:col-span-4 md:col-start-9 lg:col-span-3 lg:col-start-10">
+          <button type="button" onClick={copy} className="btn h-14 w-full text-[length:var(--step-body)]">
+            {copied ? "Copied to clipboard" : "Copy install commands"}
+          </button>
+          <p className="sr-only" aria-live="polite">
+            {copied ? "Install commands copied" : ""}
           </p>
-        </AnimateIn>
+        </div>
       </div>
     </section>
   );

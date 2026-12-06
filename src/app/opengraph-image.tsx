@@ -1,17 +1,53 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "humble-bundle-keys — Every key. One CSV.";
+export const alt = "humble-bundle-keys: every key in your Humble Bundle library, in one CSV.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const HEADLINE = "EVERY KEYONE CSV.";
+const WORDMARK = "humble-bundle-keys";
+const LABEL = "Tunic · May 2025 Humble Choice";
+const KEY = "H4RW2-MN8QX-T6CEJ";
+const SENTENCE = "Every game key in your Humble Bundle library, with a warning before unrevealed keys expire.";
+
+/** One Google font, subset to the text it sets. Null offline, so the card still renders. */
+async function loadFont(family: string, weight: number, text: string): Promise<ArrayBuffer | null> {
+  try {
+    const css = await fetch(
+      `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}&text=${encodeURIComponent(text)}`,
+      { signal: AbortSignal.timeout(8000) }
+    ).then((r) => r.text());
+    const url = css.match(/src: url\((.+?)\) format/)?.[1];
+    if (!url) return null;
+    return await fetch(url, { signal: AbortSignal.timeout(8000) }).then((r) => r.arrayBuffer());
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Open Graph image generated at build time.
- *
- * Design: Dark terminal aesthetic with the project tagline,
- * a simulated terminal output showing keys being extracted,
- * and the amber/green phosphor color scheme.
+ * Open Graph card in the site's own grammar: stone ground, the headline on
+ * one line in condensed capitals, a revealed key set into it in blue.
  */
 export default async function OGImage() {
+  const stone = "#dfdedb";
+  const blue = "#2456d6";
+  const ink = "#26251e";
+  const [barlow, bricolage, bricolageBold, mono] = await Promise.all([
+    loadFont("Barlow Condensed", 700, HEADLINE),
+    loadFont("Bricolage Grotesque", 400, LABEL + SENTENCE),
+    loadFont("Bricolage Grotesque", 600, WORDMARK),
+    loadFont("JetBrains Mono", 500, KEY),
+  ]);
+  const fonts = [
+    barlow && { name: "Barlow Condensed", data: barlow, weight: 700 as const },
+    bricolage && { name: "Bricolage Grotesque", data: bricolage, weight: 400 as const },
+    bricolageBold && { name: "Bricolage Grotesque", data: bricolageBold, weight: 600 as const },
+    mono && { name: "JetBrains Mono", data: mono, weight: 500 as const },
+  ].filter((f) => !!f);
+  const display = barlow ? "Barlow Condensed" : undefined;
+  const body = bricolage ? "Bricolage Grotesque" : undefined;
+
   return new ImageResponse(
     (
       <div
@@ -20,190 +56,42 @@ export default async function OGImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "#0a0a0a",
-          fontFamily: "monospace",
-          position: "relative",
-          overflow: "hidden",
+          justifyContent: "space-between",
+          background: stone,
+          color: ink,
+          fontFamily: body,
+          padding: "48px 56px",
         }}
       >
-        {/* Grid background pattern */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(rgba(42,42,42,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(42,42,42,0.4) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-
-        {/* Ambient glow - top left */}
-        <div
-          style={{
-            position: "absolute",
-            top: "-100px",
-            left: "-100px",
-            width: "400px",
-            height: "400px",
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(255,182,39,0.08) 0%, transparent 70%)",
-          }}
-        />
-
-        {/* Ambient glow - bottom right */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: "-80px",
-            right: "-80px",
-            width: "350px",
-            height: "350px",
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(57,255,20,0.06) 0%, transparent 70%)",
-          }}
-        />
-
-        {/* Main content */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "80px",
-            position: "relative",
-            height: "100%",
-          }}
-        >
-          {/* Top: project name + badge */}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "24px" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "6px 14px",
-                borderRadius: "20px",
-                border: "1px solid #3a3a3a",
-                background: "rgba(17,17,17,0.8)",
-              }}
-            >
-              <div
-                style={{
-                  width: "8px",
-                  height: "8px",
-                  borderRadius: "50%",
-                  background: "#39ff14",
-                }}
-              />
-              <span style={{ color: "#8a8578", fontSize: "16px" }}>
-                Open Source - MIT Licensed
-              </span>
-            </div>
-          </div>
-
-          {/* Headline */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginBottom: "32px" }}>
-            <span
-              style={{
-                fontSize: "72px",
-                fontWeight: 900,
-                color: "#e8e4dc",
-                lineHeight: 1,
-                letterSpacing: "-2px",
-              }}
-            >
-              Every key.
-            </span>
-            <span
-              style={{
-                fontSize: "72px",
-                fontWeight: 900,
-                color: "#ffb627",
-                lineHeight: 1,
-                letterSpacing: "-2px",
-              }}
-            >
-              One CSV.
-            </span>
-          </div>
-
-          {/* Subtext */}
-          <span style={{ fontSize: "22px", color: "#8a8578", maxWidth: "700px", lineHeight: 1.5 }}>
-            Pull every Steam key out of your Humble Bundle account.
-            Reveals hidden keys, claims Choice games, writes a structured CSV.
-          </span>
-
-          {/* Terminal snippet at bottom */}
+        <div style={{ fontSize: 28, fontWeight: 600 }}>{WORDMARK}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 24, justifyContent: "space-between" }}>
+          <span style={{ fontFamily: display, fontSize: 104, fontWeight: 700, lineHeight: 1, whiteSpace: "nowrap" }}>EVERY KEY</span>
           <div
             style={{
               display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              marginTop: "40px",
-              padding: "14px 20px",
-              borderRadius: "8px",
-              background: "rgba(17,17,17,0.9)",
-              border: "1px solid #2a2a2a",
-              maxWidth: "520px",
+              flexDirection: "column",
+              background: blue,
+              color: "#ffffff",
+              padding: "16px 22px",
+              width: 300,
+              flexShrink: 0,
             }}
           >
-            <span style={{ color: "#ffb627", fontSize: "16px" }}>$</span>
-            <span style={{ color: "#e8e4dc", fontSize: "16px" }}>
-              pip install humble-bundle-keys
+            <span style={{ fontSize: 17, color: "#dde5fa", whiteSpace: "nowrap" }}>{LABEL}</span>
+            <span style={{ fontSize: 23, fontFamily: mono ? "JetBrains Mono" : "monospace", marginTop: 6, whiteSpace: "nowrap" }}>
+              {KEY}
             </span>
           </div>
+          <span style={{ fontFamily: display, fontSize: 104, fontWeight: 700, lineHeight: 1, whiteSpace: "nowrap" }}>ONE CSV.</span>
         </div>
-
-        {/* Right side: floating key icons */}
-        <div
-          style={{
-            position: "absolute",
-            right: "80px",
-            top: "50%",
-            transform: "translateY(-50%)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "12px",
-            opacity: 0.6,
-          }}
-        >
-          {["AAAAA-BBBBB-CCCCC", "DDDDD-EEEEE-FFFFF", "GGGGG-HHHHH-IIIII"].map((key, i) => (
-            <div
-              key={i}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "8px 14px",
-                borderRadius: "6px",
-                background: "rgba(26,26,26,0.8)",
-                border: "1px solid #2a2a2a",
-                transform: `translateX(${i * 20}px)`,
-              }}
-            >
-              <span style={{ color: "#39ff14", fontSize: "13px" }}>+</span>
-              <span style={{ color: "#e8e4dc", fontSize: "14px", letterSpacing: "1px" }}>
-                {key}
-              </span>
-              <span style={{ color: "#5a5549", fontSize: "12px", marginLeft: "8px" }}>steam</span>
-            </div>
-          ))}
+        <div style={{ fontSize: 30, maxWidth: 1000 }}>
+          {SENTENCE}
         </div>
-
-        {/* Bottom bar */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: "4px",
-            background: "linear-gradient(90deg, #ffb627, #39ff14, #ffb627)",
-            opacity: 0.7,
-          }}
-        />
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: fonts.map((f) => ({ ...f, style: "normal" as const })),
+    }
   );
 }

@@ -4,7 +4,7 @@ export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
 /**
- * Favicon: A key icon rendered in the project's amber color on a dark background.
+ * Favicon: A key icon in pale ink on the site's blueprint blue.
  * The design is a stylized old-fashioned key silhouette — representing
  * "extracting keys" from Humble Bundle.
  */
@@ -18,7 +18,7 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0a0a0a",
+          background: "#2456d6",
           borderRadius: "6px",
         }}
       >
@@ -28,7 +28,7 @@ export default function Icon() {
           height="22"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#ffb627"
+          stroke="#f4f4f2"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"

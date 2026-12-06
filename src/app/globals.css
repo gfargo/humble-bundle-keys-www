@@ -1,170 +1,379 @@
 @import "tailwindcss";
 
+/*
+ * Stone and blueprint.
+ * One stone ground, near-black ink, one blueprint blue. Chapters of the page
+ * are whole fields of one of these colours; nothing fades into anything.
+ */
 :root {
-  --bg-deep: #0a0a0a;
-  --bg-surface: #111111;
-  --bg-elevated: #1a1a1a;
-  --amber: #ffb627;
-  --amber-dim: #cc8800;
-  --amber-glow: #ffb62744;
-  --green: #39ff14;
-  --green-dim: #22aa0e;
-  --green-glow: #39ff1433;
-  --text-primary: #e8e4dc;
-  --text-muted: #8a8578;
-  --text-dim: #5a5549;
-  --border: #2a2a2a;
-  --border-bright: #3a3a3a;
+  --bg: #dfdedb;
+  --surface: #d3d2ce;
+  --ink: #26251e;
+  --muted: #4f4d46;
+  --accent: #2456d6;
+  --accent-hover: #1b45b4;
+  --accent-ink: #ffffff;
+  /* Pale ink for text on the blue and the near-black fields. */
+  --pale: #f4f4f2;
+  --pale-muted: #cfcdc6;
+
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.5rem, 4.8vw, 4.75rem);
+  --step-display: clamp(3rem, 9vw, 9rem);
+
+  --margin: clamp(20px, 2.4vw, 36px);
+  --font-display: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --header-h: 64px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--bg-deep);
-  --color-foreground: var(--text-primary);
-  --color-amber: var(--amber);
-  --color-amber-dim: var(--amber-dim);
-  --color-amber-glow: var(--amber-glow);
-  --color-green: var(--green);
-  --color-green-dim: var(--green-dim);
-  --color-green-glow: var(--green-glow);
-  --color-surface: var(--bg-surface);
-  --color-elevated: var(--bg-elevated);
-  --color-muted: var(--text-muted);
-  --color-dim: var(--text-dim);
-  --color-border: var(--border);
-  --color-border-bright: var(--border-bright);
-  --font-display: var(--font-playfair);
-  --font-mono: var(--font-jetbrains);
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-bright) var(--bg-deep);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-pale: var(--pale);
+  --color-pale-muted: var(--pale-muted);
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace; /* taste-skill-ignore: commands and terminal output only */
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: var(--header-h);
+  background: var(--bg);
 }
 
 body {
-  background: var(--bg-deep);
-  color: var(--text-primary);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--step-body);
+  line-height: 1.5;
 }
 
-/* CRT scanline overlay */
-.crt-overlay {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
-  );
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
-/* Phosphor glow text effect */
-.glow-amber {
-  text-shadow: 0 0 8px var(--amber-glow), 0 0 20px var(--amber-glow);
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.glow-green {
-  text-shadow: 0 0 8px var(--green-glow), 0 0 20px var(--green-glow);
+.on-dark :focus-visible,
+.on-blue :focus-visible {
+  outline-color: var(--pale);
 }
 
-/* Terminal cursor blink */
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
-.cursor-blink {
-  animation: blink 1s step-end infinite;
-}
-
-/* Key reveal animation */
-@keyframes key-materialize {
-  0% {
-    opacity: 0;
-    transform: translateY(-4px);
-    filter: blur(4px);
-  }
-  60% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.key-reveal {
-  animation: key-materialize 0.6s ease-out forwards;
-}
-
-/* Noise texture */
-.noise-bg {
-  position: relative;
-}
-
-.noise-bg::before {
-  content: '';
+.skip-link {
   position: absolute;
-  inset: 0;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
+  left: var(--margin);
+  top: -100px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--pale);
+  padding: 12px 16px;
+}
+.skip-link:focus {
+  top: 12px;
 }
 
-/* Grid pattern background */
-.grid-bg {
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 60px 60px;
+/* Page frame: one pair of margins everywhere. */
+.frame {
+  padding-left: var(--margin);
+  padding-right: var(--margin);
 }
 
-/* Typing animation */
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
+/* Display type */
+/* Barlow Condensed in capitals: road-sign type for every heading. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
 }
 
-.typing-line {
-  overflow: hidden;
+/* Literal commands and terminal output. */
+.term {
+  font-family: var(--font-mono); /* taste-skill-ignore: literal code */
+  font-size: var(--step-small);
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+/* The one button shape: square corners, flat fill. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0 1.25em;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+.btn:hover {
+  background: var(--accent-hover);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Header links: underline on hover only */
+.navlink {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 160ms ease;
+}
+.navlink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Text links */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+  transition:
+    text-decoration-color 160ms ease,
+    color 160ms ease;
+}
+.link:hover {
+  text-decoration-color: var(--accent);
+}
+.on-dark .link:hover,
+.on-blue .link:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.14em;
+}
+
+/* ---------- Hero: a key set into the line like a word ---------- */
+.hero {
+  --f: var(--step-display);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--header-h);
+}
+.hero-line {
+  flex: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22em;
+  font-size: var(--f);
+  line-height: 0.9;
   white-space: nowrap;
-  border-right: 2px solid var(--amber);
-  animation: typing 2s steps(40) forwards, blink 1s step-end infinite 2s;
+  color: var(--ink);
 }
 
-/* Fade in stagger utility */
-@keyframes fade-up {
+/* The key: one cap-height tall, sized in ems so it scales with the type. */
+.key-slot {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: none;
+  width: 2.5em;
+  height: 0.78em;
+  padding: 0 0.16em;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: left;
+  overflow: hidden;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.15;
+  font-family: var(--font-bricolage), ui-sans-serif, sans-serif;
+  font-weight: 500;
+}
+.key-slot > * {
+  display: block;
+}
+.key-slot__title {
+  font-size: max(0.13em, 13px);
+  color: #dde5fa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.key-slot__key {
+  font-family: var(--font-mono); /* taste-skill-ignore: a product key */
+  font-size: 0.2em;
+  margin-top: 0.12em;
+  white-space: nowrap;
+}
+.key-slot__status {
+  font-size: max(0.12em, 13px);
+  margin-top: 0.45em;
+  color: #dde5fa;
+}
+.key-char {
+  display: inline-block;
+  transition:
+    opacity 200ms ease,
+    transform 260ms var(--ease-out);
+}
+.key-char[data-hidden="true"] {
+  opacity: 0.45;
+  transform: translateY(0.12em);
+}
+
+.hero-foot {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    --f: 17vw;
+  }
+  .hero-line {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.14em;
+    white-space: normal;
+  }
+  .hero-line > .hero-word:last-child {
+    text-align: right;
+  }
+  .key-slot {
+    width: 100%;
+    height: auto;
+    padding: 18px 20px;
+  }
+  .key-slot__title,
+  .key-slot__status {
+    font-size: 15px;
+  }
+  .key-slot__key {
+    font-size: clamp(18px, 5.6vw, 24px);
+  }
+}
+
+/* ---------- Reveal on entry (only when script runs) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Blinking caret after the typed headline */
+@keyframes caret {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret 1.05s step-end infinite;
+}
+
+/* Fragments that crossfade when their state changes */
+.swap {
+  animation: swap-in 220ms ease both;
+}
+@keyframes swap-in {
   from {
     opacity: 0;
-    transform: translateY(20px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.fade-up {
-  animation: fade-up 0.8s ease-out forwards;
-  opacity: 0;
+/* The stage slider: solid track, square thumb in the accent. */
+.stage-range {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  cursor: pointer;
+}
+.stage-range::-webkit-slider-runnable-track {
+  height: 8px;
+  background: transparent;
+}
+.stage-range::-moz-range-track {
+  height: 8px;
+  background: transparent;
+}
+.stage-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 32px;
+  height: 32px;
+  margin-top: -12px;
+  background: var(--accent);
+  border: 3px solid var(--pale);
+  transition: transform 160ms var(--ease-out);
+}
+.stage-range::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+  background: var(--accent);
+  border: 3px solid var(--pale);
+}
+.stage-range:hover::-webkit-slider-thumb,
+.stage-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+@media (max-width: 767px) {
+  .stage-range::-webkit-slider-thumb {
+    width: 40px;
+    height: 40px;
+    margin-top: -16px;
+  }
 }
 
-/* Ambient glow orbs */
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(10px, -10px) scale(1.05); }
-  66% { transform: translate(-5px, 5px) scale(0.95); }
-}
-
-.float-orb {
-  animation: float 8s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+  .caret {
+    animation: none;
+  }
+  .key-char,
+  .btn,
+  .swap {
+    transition: none;
+    animation: none;
+  }
+  .key-char[data-hidden="true"] {
+    transform: none;
+  }
 }

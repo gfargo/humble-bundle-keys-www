@@ -1,11 +1,11 @@
 {
   "name": "humble-bundle-keys",
   "short_name": "hbk",
-  "description": "Extract every Steam key from your Humble Bundle account into a single CSV",
+  "description": "Copy every game key in your Humble Bundle library into one CSV",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0a0a0a",
-  "theme_color": "#ffb627",
+  "background_color": "#dfdedb",
+  "theme_color": "#2456d6",
   "icons": [
     {
       "src": "/icon",

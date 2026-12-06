@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Barlow_Condensed, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google"; // taste-skill-ignore: mono for commands only
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const barlow = Barlow_Condensed({
+  variable: "--font-barlow",
+  subsets: ["latin"],
+  weight: ["700"],
+});
+
+// Only for literal commands and terminal output inside <pre>/<code>.
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
+  weight: ["400", "500"],
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://humble-bundle-keys.griffen.codes";
@@ -25,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | humble-bundle-keys",
   },
   description:
-    "A CLI tool that walks your entire Humble Bundle library, reveals hidden keys, claims Choice games, and writes everything to a single CSV. Open source, MIT licensed.",
+    "A free command-line tool that copies every game key in your Humble Bundle library into one CSV and warns you before unrevealed keys pass Humble's reveal deadline. Works with Humble's redesigned library. Open source, MIT licensed.",
   keywords: [
     "humble bundle",
     "steam keys",
@@ -62,13 +69,13 @@ export const metadata: Metadata = {
     siteName: "humble-bundle-keys",
     title: "humble-bundle-keys — Every key. One CSV.",
     description:
-      "Pull every Steam key out of your Humble Bundle account into a single CSV. Reveals hidden keys, claims Choice games, structured output.",
+      "Copy every game key in your Humble Bundle library into one CSV, with a warning before unrevealed keys expire. Works with Humble's redesigned library.",
   },
   twitter: {
     card: "summary_large_image",
     title: "humble-bundle-keys — Every key. One CSV.",
     description:
-      "Pull every Steam key out of your Humble Bundle account into a single CSV. Open source CLI tool.",
+      "Copy every game key in your Humble Bundle library into one CSV. Free, open-source command-line tool.",
   },
   alternates: {
     canonical: SITE_URL,
@@ -82,12 +89,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jetbrains.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${barlow.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
+        {/* Entrance animations hide content only once we know script runs. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <StructuredData />
       </head>
-      <body className="min-h-screen bg-background text-foreground font-mono antialiased">
-        <div className="crt-overlay" aria-hidden="true" />
+      <body className="min-h-svh bg-bg text-ink font-sans antialiased">
+        <a href="#main" className="skip-link">Skip to content</a>
         {children}
         <Analytics />
         <SpeedInsights />
@@ -109,7 +118,7 @@ function StructuredData() {
       priceCurrency: "USD",
     },
     description:
-      "A CLI tool that extracts every Steam key from a Humble Bundle account into a single CSV file.",
+      "A command-line tool that copies every game key in a Humble Bundle library into a single CSV file.",
     url: SITE_URL,
     author: {
       "@type": "Person",
