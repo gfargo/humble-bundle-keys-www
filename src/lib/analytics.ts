@@ -1,109 +1,121 @@
 import { track } from "@vercel/analytics";
 
 /**
- * Custom event names for tracking user engagement on the landing page.
+ * Every custom event the site sends to Vercel Web Analytics, in one place.
  *
- * These events help understand:
- * - Which CTAs drive installs
- * - How far users scroll / which sections they engage with
- * - What install method is most popular
- * - Whether docs links are useful
+ * Vercel's limits shape this: custom events need a Pro (or Enterprise) plan,
+ * values must be flat (string, number, boolean or null) and at most 255
+ * characters, and Pro keeps only two custom properties per event. So every
+ * event here has at most two properties; `location` is always the page
+ * section (or header / footer) the action happened in.
+ *
+ * Clicks are mostly declarative: put `data-event="cta_click"` and
+ * `data-event-<prop>="…"` on any element and <Tracker> sends it, which keeps
+ * server components server components. External links send `outbound_click`
+ * without any markup. See ANALYTICS.md for the full catalogue.
  */
 
 export type DesktopPlatform = "macos" | "windows" | "linux";
+export type InstallMethod = "uv" | "pip" | "pipx";
 
-export type AnalyticsEvent =
-  | { name: "cta_click"; properties: { location: string; variant: string } }
-  | { name: "install_copy"; properties: { method: "uv" | "pip" | "pipx"; location: string } }
-  | { name: "install_tab_switch"; properties: { method: "uv" | "pip" | "pipx" } }
-  | { name: "docs_link_click"; properties: { section: string; page: string } }
-  | { name: "external_link_click"; properties: { href: string; label: string } }
-  | { name: "section_view"; properties: { section: string } }
-  | { name: "desktop_download"; properties: { platform: DesktopPlatform } }
-  | { name: "terminal_demo_started"; properties?: Record<string, never> }
-  | { name: "terminal_demo_completed"; properties?: Record<string, never> };
+type Props = Record<string, string | number | boolean | null>;
 
-/**
- * Type-safe wrapper around Vercel Analytics track().
- * Provides autocomplete for event names and enforces correct property shapes.
- */
-export function trackEvent<T extends AnalyticsEvent>(
-  event: T["name"],
-  properties?: T["properties"]
-) {
-  track(event, properties);
+export interface Events {
+  /** A call to action: hero, nav, install section, 404 page. */
+  cta_click: { location: string; variant: string };
+  /** A header link to a section of the page. */
+  nav_click: { target: string; menu: "desktop" | "mobile" };
+  /** The phone menu opened or closed. */
+  mobile_menu: { action: "open" | "close" };
+  /** A download card in the desktop app section. */
+  desktop_download: { platform: DesktopPlatform; location: string };
+  /** The install section's copy button. */
+  install_copy: { method: InstallMethod; location: string };
+  /** The install section's package manager tabs. */
+  install_tab_switch: { method: InstallMethod };
+  /** Text copied by hand (select + copy): a command, terminal output, or prose. */
+  text_copy: { location: string; kind: "command" | "terminal" | "text" };
+  /** A wiki page from the docs section. */
+  docs_link_click: { section: string; page: string };
+  /** Any link off the site, with host and path (no query string). */
+  outbound_click: { url: string; location: string };
+  /** A search typed into the sample-CSV box, sent once typing pauses. */
+  sample_search: { query: string; results: number };
+  /** One of the "Try another" examples under the sample search. */
+  sample_search_example: { example: string };
+  /** A stage of "How it works", once the reader settles on it. */
+  stage_view: { stage: string; via: "button" | "slider" };
+  /** A [data-track] section, the first time a quarter of it is on screen. */
+  section_view: { section: string };
+  /** How far down the page a visitor got: 25, 50, 75, 100. */
+  scroll_depth: { percent: number };
+  /** Seconds spent with the page visible: 30, 60, 120, 300. */
+  engaged: { seconds: number };
+  /** A visit to a page that doesn't exist. */
+  not_found: { path: string };
 }
 
-/**
- * Track a CTA button click.
- */
-export function trackCTA(location: string, variant: string) {
-  trackEvent<Extract<AnalyticsEvent, { name: "cta_click" }>>("cta_click", {
-    location,
-    variant,
-  });
-}
+export type EventName = keyof Events;
+
+const MAX = 255;
 
 /**
- * Track when a user copies an install command.
+ * <Analytics> sets up window.va in an effect, and effects of the page's own
+ * components run first, so an event sent on mount (not_found, a section
+ * already on screen) would be dropped. This is the library's own queue stub:
+ * the script replays window.vaq once it loads.
  */
-export function trackInstallCopy(method: "uv" | "pip" | "pipx", location: string) {
-  trackEvent<Extract<AnalyticsEvent, { name: "install_copy" }>>("install_copy", {
-    method,
-    location,
-  });
+function ensureQueue() {
+  if (typeof window === "undefined" || window.va) return;
+  window.va = (event, properties) => {
+    (window.vaq ??= []).push([event, properties]);
+  };
 }
 
-/**
- * Track install tab switches to understand preferred package managers.
- */
-export function trackInstallTabSwitch(method: "uv" | "pip" | "pipx") {
-  trackEvent<Extract<AnalyticsEvent, { name: "install_tab_switch" }>>("install_tab_switch", {
-    method,
-  });
+function clean(props?: Props): Props | undefined {
+  if (!props) return undefined;
+  const out: Props = {};
+  for (const [k, v] of Object.entries(props)) {
+    out[k] = typeof v === "string" ? v.slice(0, MAX) : v;
+  }
+  return out;
 }
 
-/**
- * Track docs/wiki link clicks.
- */
-export function trackDocsClick(section: string, page: string) {
-  trackEvent<Extract<AnalyticsEvent, { name: "docs_link_click" }>>("docs_link_click", {
-    section,
-    page,
-  });
+/** Type-safe track(): the name picks the property shape. */
+export function trackEvent<N extends EventName>(name: N, properties: Events[N]) {
+  ensureQueue();
+  track(name, clean(properties as unknown as Props));
 }
 
-/**
- * Track external link clicks (GitHub, PyPI, etc).
- */
-export function trackExternalLink(href: string, label: string) {
-  trackEvent<Extract<AnalyticsEvent, { name: "external_link_click" }>>("external_link_click", {
-    href,
-    label,
-  });
+/** For <Tracker>: a name and properties read from data attributes. */
+export function trackRaw(name: string, properties?: Props) {
+  ensureQueue();
+  track(name, clean(properties));
 }
 
-/**
- * Track section visibility (scroll depth engagement).
- */
-export function trackSectionView(section: string) {
-  trackEvent<Extract<AnalyticsEvent, { name: "section_view" }>>("section_view", {
-    section,
-  });
+/** `https://github.com/a/b?x=1#y` → `github.com/a/b`. */
+export function urlLabel(href: string): string {
+  try {
+    const u = new URL(href, window.location.href);
+    return (u.host + u.pathname).replace(/\/$/, "");
+  } catch {
+    return href;
+  }
 }
 
-/**
- * Track terminal demo engagement.
- */
-export function trackTerminalDemo(event: "started" | "completed") {
-  track(event === "started" ? "terminal_demo_started" : "terminal_demo_completed");
-}
+export const trackCTA = (location: string, variant: string) =>
+  trackEvent("cta_click", { location, variant });
 
-/**
- * Track a desktop app download click, by platform.
- */
-export function trackDownload(platform: DesktopPlatform) {
-  trackEvent<Extract<AnalyticsEvent, { name: "desktop_download" }>>("desktop_download", {
-    platform,
-  });
-}
+export const trackInstallCopy = (method: InstallMethod, location: string) =>
+  trackEvent("install_copy", { method, location });
+
+export const trackInstallTabSwitch = (method: InstallMethod) =>
+  trackEvent("install_tab_switch", { method });
+
+export const trackDocsClick = (section: string, page: string) =>
+  trackEvent("docs_link_click", { section, page });
+
+export const trackSectionView = (section: string) => trackEvent("section_view", { section });
+
+export const trackDownload = (platform: DesktopPlatform, location = "desktop") =>
+  trackEvent("desktop_download", { platform, location });

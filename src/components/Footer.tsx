@@ -1,7 +1,4 @@
-"use client";
-
 import stats from "@/data/stats.json";
-import { trackExternalLink } from "@/lib/analytics";
 
 const REPO = "https://github.com/gfargo/humble-bundle-keys";
 
@@ -50,7 +47,6 @@ export function Footer() {
           href={REPO}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackExternalLink(REPO, "footer-name")}
           className="display block text-[15vw] leading-[0.85] sm:text-[length:var(--step-display)] transition-colors hover:text-ink"
         >
           humble-bundle-keys
@@ -64,7 +60,6 @@ export function Footer() {
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackExternalLink(l.href, `footer-${l.label}`)}
                   className="link"
                 >
                   {l.label}

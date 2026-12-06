@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import stats from "@/data/stats.json";
-import { trackCTA } from "@/lib/analytics";
+import { trackCTA, trackEvent } from "@/lib/analytics";
 
 const NAV_ITEMS = [
   { href: "#desktop", label: "Desktop app" },
@@ -64,13 +64,26 @@ export function Nav() {
       style={{ background: c.bg, color: c.fg }}
     >
       <div className="frame flex h-16 items-center justify-between gap-6">
-        <a href="#top" className="whitespace-nowrap font-semibold tracking-tight">
+        <a
+          href="#top"
+          data-event="nav_click"
+          data-event-target="top"
+          data-event-menu="desktop"
+          className="whitespace-nowrap font-semibold tracking-tight"
+        >
           humble-bundle-keys
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className="navlink">
+            <a
+              key={item.href}
+              href={item.href}
+              data-event="nav_click"
+              data-event-target={item.href.slice(1)}
+              data-event-menu="desktop"
+              className="navlink"
+            >
               {item.label}
             </a>
           ))}
@@ -90,7 +103,10 @@ export function Nav() {
             className="min-h-12 px-2 font-medium"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => {
+              trackEvent("mobile_menu", { action: open ? "close" : "open" });
+              setOpen(!open);
+            }}
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -113,7 +129,15 @@ export function Nav() {
           style={{ background: c.bg }}
         >
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className="py-2" onClick={() => setOpen(false)}>
+            <a
+              key={item.href}
+              href={item.href}
+              data-event="nav_click"
+              data-event-target={item.href.slice(1)}
+              data-event-menu="mobile"
+              className="py-2"
+              onClick={() => setOpen(false)}
+            >
               {item.label}
             </a>
           ))}

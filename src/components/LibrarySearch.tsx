@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { SAMPLE_ROWS, SEARCH_EXAMPLES, type SampleRow } from "@/data/sample";
 
 function matches(row: SampleRow, q: string) {
@@ -26,6 +27,20 @@ function statusNote(row: SampleRow) {
 export function LibrarySearch() {
   const [q, setQ] = useState("unrevealed");
   const results = useMemo(() => SAMPLE_ROWS.filter((r) => matches(r, q)), [q]);
+  const typed = useRef(false);
+
+  // Typed searches are sent once typing pauses, not per keystroke. The box
+  // searches a fixed sample, so the query (trimmed, lower-cased, 40 chars at
+  // most) says what people expect to find in their own library.
+  useEffect(() => {
+    if (!typed.current) return;
+    const query = q.trim().toLowerCase().slice(0, 40);
+    if (!query) return;
+    const t = setTimeout(() => {
+      trackEvent("sample_search", { query, results: results.length });
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [q, results.length]);
 
   return (
     <section
@@ -45,7 +60,10 @@ export function LibrarySearch() {
           id="library-q"
           type="search"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            typed.current = true;
+            setQ(e.target.value);
+          }}
           spellCheck={false}
           autoComplete="off"
           className="display peer w-full normal-case min-w-0 bg-transparent p-0 text-[length:var(--step-display)] text-pale caret-[#8fb0ff] outline-none placeholder:text-pale-muted/60 [&::-webkit-search-cancel-button]:hidden"
@@ -98,7 +116,11 @@ export function LibrarySearch() {
               <button
                 key={ex}
                 type="button"
-                onClick={() => setQ(ex)}
+                onClick={() => {
+                  typed.current = false;
+                  setQ(ex);
+                  trackEvent("sample_search_example", { example: ex });
+                }}
                 className="min-h-11 bg-[#34332b] px-4 text-left text-[length:var(--step-body)] transition-colors hover:bg-pale hover:text-ink md:bg-transparent md:px-0 md:underline md:decoration-transparent md:underline-offset-4 md:hover:bg-transparent md:hover:text-pale md:hover:decoration-current"
                 aria-pressed={q === ex}
               >

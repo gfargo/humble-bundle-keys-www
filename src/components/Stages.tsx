@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { Cmd, Dim, Ok, Terminal, Warn } from "./Terminal";
 
 interface Stage {
@@ -82,6 +83,16 @@ export function Stages() {
   const [i, setI] = useState(0);
   const stage = STAGES[i];
   const pct = (i / (STAGES.length - 1)) * 100;
+  const via = useRef<"button" | "slider" | null>(null);
+
+  // Sent once the reader settles on a stage, so dragging the slider across
+  // all four counts once, for where it stopped.
+  useEffect(() => {
+    if (!via.current) return;
+    const how = via.current;
+    const t = setTimeout(() => trackEvent("stage_view", { stage: STAGES[i].name, via: how }), 700);
+    return () => clearTimeout(t);
+  }, [i]);
 
   return (
     <section
@@ -125,7 +136,10 @@ export function Stages() {
             max={STAGES.length - 1}
             step={1}
             value={i}
-            onChange={(e) => setI(Number(e.target.value))}
+            onChange={(e) => {
+              via.current = "slider";
+              setI(Number(e.target.value));
+            }}
             aria-label="Stage"
             aria-valuetext={stage.name}
             className="stage-range"
@@ -136,7 +150,10 @@ export function Stages() {
             <li key={s.name} className={k % 2 ? "text-right md:text-left" : ""}>
               <button
                 type="button"
-                onClick={() => setI(k)}
+                onClick={() => {
+                  via.current = "button";
+                  setI(k);
+                }}
                 className={`min-h-11 text-[length:var(--step-body)] transition-colors ${tone(k, k === i)}`}
                 aria-current={k === i ? "step" : undefined}
               >

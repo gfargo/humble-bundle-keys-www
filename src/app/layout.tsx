@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed, JetBrains_Mono } from "next/font/google"; // taste-skill-ignore: mono for commands only
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Tracker } from "@/components/Tracker";
 import "./globals.css";
 
 const barlowText = Barlow({
@@ -99,6 +100,7 @@ export default function RootLayout({
       <body className="min-h-svh bg-bg text-ink font-sans antialiased">
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <Tracker />
         <Analytics />
         <SpeedInsights />
       </body>

@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { NotFoundEvent } from "@/components/NotFoundEvent";
 
 export default function NotFound() {
   return (
     <main
       id="main"
+      data-location="not-found"
       className="frame flex min-h-svh flex-col justify-between gap-16 bg-accent py-10 text-pale on-blue"
     >
       <p className="font-semibold">humble-bundle-keys</p>
@@ -17,7 +19,11 @@ export default function NotFound() {
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-6">
-        <Link href="/" className="btn bg-pale! text-accent! hover:bg-white!">
+        <Link
+          href="/"
+          data-event="cta_click"
+          data-event-variant="home"
+          className="btn bg-pale! text-accent! hover:bg-white!">
           Back to the front page
         </Link>
         <a
@@ -29,6 +35,7 @@ export default function NotFound() {
           The project on GitHub
         </a>
       </div>
+      <NotFoundEvent />
     </main>
   );
 }

@@ -1,7 +1,3 @@
-"use client";
-
-import { trackDocsClick } from "@/lib/analytics";
-
 interface WikiItem {
   label: string;
   slug: string;
@@ -28,7 +24,9 @@ export function DocsLinks({ sections }: { sections: WikiSection[] }) {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackDocsClick(section.title, item.label)}
+                  data-event="docs_link_click"
+                  data-event-section={section.title}
+                  data-event-page={item.label}
                   className="group grid grid-cols-[1fr_auto] gap-x-4"
                 >
                   <span>
