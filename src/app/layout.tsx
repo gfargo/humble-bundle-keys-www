@@ -92,7 +92,7 @@ export default function RootLayout({
     <html lang="en" className={`${bricolage.variable} ${barlow.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
         {/* Entrance animations hide content only once we know script runs. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');var d=new URLSearchParams(location.search).get('display');if(d)document.documentElement.dataset.display=d" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <StructuredData />
       </head>
       <body className="min-h-svh bg-bg text-ink font-sans antialiased">

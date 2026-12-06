@@ -51,7 +51,7 @@ export function Footer() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackExternalLink(REPO, "footer-name")}
-          className="display block text-[9.4vw] leading-[0.9] tracking-[-0.05em] sm:text-[length:var(--step-display)] transition-colors hover:text-ink"
+          className="display block text-[15vw] leading-[0.85] sm:text-[length:var(--step-display)] transition-colors hover:text-ink"
         >
           humble-bundle-keys
         </a>

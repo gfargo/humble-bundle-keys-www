@@ -109,7 +109,7 @@ export function Stages() {
         <h2
           id="stage-title"
           key={stage.clause}
-          className="display swap max-w-[12ch] text-[length:var(--step-head)]"
+          className="display swap max-w-[16ch] text-[length:var(--step-head)]"
           aria-live="polite"
         >
           {stage.clause}

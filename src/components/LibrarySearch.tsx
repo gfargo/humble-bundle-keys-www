@@ -48,7 +48,7 @@ export function LibrarySearch() {
           onChange={(e) => setQ(e.target.value)}
           spellCheck={false}
           autoComplete="off"
-          className="display peer w-full min-w-0 bg-transparent p-0 text-[length:var(--step-display)] text-pale caret-[#8fb0ff] outline-none placeholder:text-pale-muted/60 [&::-webkit-search-cancel-button]:hidden"
+          className="display peer w-full normal-case min-w-0 bg-transparent p-0 text-[length:var(--step-display)] text-pale caret-[#8fb0ff] outline-none placeholder:text-pale-muted/60 [&::-webkit-search-cancel-button]:hidden"
           placeholder="Type here"
         />
       </div>

@@ -164,7 +164,7 @@ export function Features() {
         {ROWS.map((row, i) => (
           <article key={row.title} className="grid grid-cols-12 gap-x-6 gap-y-6">
             <div data-reveal className="col-span-12 md:col-span-8 md:col-start-5 lg:col-span-4">
-              <h3 className="display text-[length:var(--step-lead)] leading-[1.05] tracking-[-0.02em]">{row.title}</h3>
+              <h3 className="display text-[length:var(--step-lead)] leading-none">{row.title}</h3>
               <p className="mt-4 max-w-[38ch]">{row.body}</p>
             </div>
             <div
