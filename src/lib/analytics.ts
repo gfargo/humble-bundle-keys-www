@@ -10,6 +10,8 @@ import { track } from "@vercel/analytics";
  * - Whether docs links are useful
  */
 
+export type DesktopPlatform = "macos" | "windows" | "linux";
+
 export type AnalyticsEvent =
   | { name: "cta_click"; properties: { location: string; variant: string } }
   | { name: "install_copy"; properties: { method: "uv" | "pip" | "pipx"; location: string } }
@@ -17,6 +19,7 @@ export type AnalyticsEvent =
   | { name: "docs_link_click"; properties: { section: string; page: string } }
   | { name: "external_link_click"; properties: { href: string; label: string } }
   | { name: "section_view"; properties: { section: string } }
+  | { name: "desktop_download"; properties: { platform: DesktopPlatform } }
   | { name: "terminal_demo_started"; properties?: Record<string, never> }
   | { name: "terminal_demo_completed"; properties?: Record<string, never> };
 
@@ -94,4 +97,13 @@ export function trackSectionView(section: string) {
  */
 export function trackTerminalDemo(event: "started" | "completed") {
   track(event === "started" ? "terminal_demo_started" : "terminal_demo_completed");
+}
+
+/**
+ * Track a desktop app download click, by platform.
+ */
+export function trackDownload(platform: DesktopPlatform) {
+  trackEvent<Extract<AnalyticsEvent, { name: "desktop_download" }>>("desktop_download", {
+    platform,
+  });
 }

@@ -5,6 +5,7 @@ import stats from "@/data/stats.json";
 import { trackCTA } from "@/lib/analytics";
 
 const NAV_ITEMS = [
+  { href: "#desktop", label: "Desktop app" },
   { href: "#search", label: "Try it" },
   { href: "#features", label: "What you get" },
   { href: "#how-it-works", label: "How it works" },

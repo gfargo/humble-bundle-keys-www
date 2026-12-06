@@ -6,14 +6,14 @@ import { trackInstallCopy, trackInstallTabSwitch } from "@/lib/analytics";
 type Method = "uv" | "pip" | "pipx";
 
 const METHODS: { id: Method; label: string; commands: string[] }[] = [
-  { id: "uv", label: "uv", commands: ["uv tool install humble-bundle-keys", "playwright install chromium"] },
-  { id: "pip", label: "pip", commands: ["pip install humble-bundle-keys", "playwright install chromium"] },
-  { id: "pipx", label: "pipx", commands: ["pipx install humble-bundle-keys", "playwright install chromium"] },
+  { id: "uv", label: "uv", commands: ["uv tool install humble-bundle-keys"] },
+  { id: "pip", label: "pip", commands: ["pip install humble-bundle-keys"] },
+  { id: "pipx", label: "pipx", commands: ["pipx install humble-bundle-keys"] },
 ];
 
 /**
  * The close, with the page's colours flipped: ink becomes the ground. The
- * hero's line returns with the deadline in it, and the two install commands
+ * hero's line returns with the deadline in it, and the install command
  * sit on the baseline with one button that copies them.
  */
 export function Install() {
@@ -49,8 +49,15 @@ export function Install() {
       <div className="grid grid-cols-12 items-end gap-x-6 gap-y-8">
         <div data-reveal className="col-span-12 md:col-span-7 lg:col-span-6">
           <p className="max-w-[44ch] text-[length:var(--step-lead)] leading-snug">
-            Free and open source under the MIT licence. Needs Python 3.10 or newer. Start with{" "}
+            Free and open source under the MIT licence. Needs Python 3.10 or newer, and drives the
+            Chrome or Edge you already have (with neither, run{" "}
+            <code className="term text-[0.8em]">playwright install chromium</code> once). Start with{" "}
             <code className="term text-[0.8em]">--dry-run -v</code> for a preview that changes nothing.
+            Rather not use a terminal?{" "}
+            <a href="#desktop" className="link">
+              Get the desktop app
+            </a>
+            .
           </p>
 
           <div className="mt-8 flex gap-6" role="group" aria-label="Package manager">
@@ -85,10 +92,10 @@ export function Install() {
 
         <div data-reveal style={{ ["--i" as string]: 1 }} className="col-span-12 md:col-span-4 md:col-start-9 lg:col-span-3 lg:col-start-10">
           <button type="button" onClick={copy} className="btn h-14 w-full text-[length:var(--step-body)]">
-            {copied ? "Copied to clipboard" : "Copy install commands"}
+            {copied ? "Copied to clipboard" : "Copy install command"}
           </button>
           <p className="sr-only" aria-live="polite">
-            {copied ? "Install commands copied" : ""}
+            {copied ? "Install command copied" : ""}
           </p>
         </div>
       </div>

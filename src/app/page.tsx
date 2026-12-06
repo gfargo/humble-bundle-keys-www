@@ -1,5 +1,6 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
+import { Desktop } from "@/components/Desktop";
 import { LibrarySearch } from "@/components/LibrarySearch";
 import { Features } from "@/components/Features";
 import { Stages } from "@/components/Stages";
@@ -14,6 +15,7 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <Desktop />
         <LibrarySearch />
         <Features />
         <Stages />
