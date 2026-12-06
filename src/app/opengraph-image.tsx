@@ -33,20 +33,20 @@ export default async function OGImage() {
   const stone = "#dfdedb";
   const blue = "#2456d6";
   const ink = "#26251e";
-  const [barlow, bricolage, bricolageBold, mono] = await Promise.all([
+  const [barlow, barlowText, barlowTextBold, mono] = await Promise.all([
     loadFont("Barlow Condensed", 700, HEADLINE),
-    loadFont("Bricolage Grotesque", 400, LABEL + SENTENCE),
-    loadFont("Bricolage Grotesque", 600, WORDMARK),
+    loadFont("Barlow", 400, LABEL + SENTENCE),
+    loadFont("Barlow", 600, WORDMARK),
     loadFont("JetBrains Mono", 500, KEY),
   ]);
   const fonts = [
     barlow && { name: "Barlow Condensed", data: barlow, weight: 700 as const },
-    bricolage && { name: "Bricolage Grotesque", data: bricolage, weight: 400 as const },
-    bricolageBold && { name: "Bricolage Grotesque", data: bricolageBold, weight: 600 as const },
+    barlowText && { name: "Barlow", data: barlowText, weight: 400 as const },
+    barlowTextBold && { name: "Barlow", data: barlowTextBold, weight: 600 as const },
     mono && { name: "JetBrains Mono", data: mono, weight: 500 as const },
   ].filter((f) => !!f);
   const display = barlow ? "Barlow Condensed" : undefined;
-  const body = bricolage ? "Bricolage Grotesque" : undefined;
+  const body = barlowText ? "Barlow" : undefined;
 
   return new ImageResponse(
     (
