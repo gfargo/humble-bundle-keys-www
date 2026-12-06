@@ -28,5 +28,5 @@ Deploy to Vercel, Netlify, or any static host that supports Next.js.
 - Next.js 16 (App Router)
 - TypeScript
 - Tailwind CSS 4
-- Bricolage Grotesque, with JetBrains Mono for commands only (fonts via next/font)
+- Barlow for text and Barlow Condensed for headings, with JetBrains Mono for commands only (fonts via next/font)
 - pnpm (package manager)

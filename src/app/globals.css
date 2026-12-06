@@ -39,7 +39,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-pale: var(--pale);
   --color-pale-muted: var(--pale-muted);
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-barlow-text), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace; /* taste-skill-ignore: commands and terminal output only */
 }
 
@@ -197,7 +197,7 @@ body {
   letter-spacing: 0;
   text-transform: none;
   line-height: 1.15;
-  font-family: var(--font-bricolage), ui-sans-serif, sans-serif;
+  font-family: var(--font-barlow-text), ui-sans-serif, sans-serif;
   font-weight: 500;
 }
 .key-slot > * {
