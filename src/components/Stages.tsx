@@ -14,18 +14,12 @@ const STAGES: Stage[] = [
   {
     name: "Install",
     clause: "First, install it with uv or pip.",
-    note: "Python 3.10 or newer. Playwright fetches the Chromium it drives.",
+    note: "Python 3.10 or newer. It drives the Chrome or Edge you already have; with neither, run playwright install chromium once. Or skip all this and use the desktop app.",
     fragment: (
       <>
         <Cmd>uv tool install humble-bundle-keys</Cmd>
         {"\n"}
         <Dim>Installed 1 executable: humble-bundle-keys</Dim>
-        {"\n\n"}
-        <Cmd>playwright install chromium</Cmd>
-        {"\n"}
-        <Dim>Downloading Chromium...</Dim>
-        {"\n"}
-        <Ok>Chromium downloaded</Ok>
       </>
     ),
   },

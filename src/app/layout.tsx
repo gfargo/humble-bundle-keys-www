@@ -32,13 +32,14 @@ export const metadata: Metadata = {
     template: "%s | humble-bundle-keys",
   },
   description:
-    "A free command-line tool that copies every game key in your Humble Bundle library into one CSV and warns you before unrevealed keys pass Humble's reveal deadline. Works with Humble's redesigned library. Open source, MIT licensed.",
+    "A free desktop app and command-line tool that copies every game key in your Humble Bundle library into one CSV and warns you before unrevealed keys pass Humble's reveal deadline. Works with Humble's redesigned library. Open source, MIT licensed.",
   keywords: [
     "humble bundle",
     "steam keys",
     "game keys",
     "csv export",
     "cli tool",
+    "desktop app",
     "humble choice",
     "key extractor",
     "humble bundle keys",
@@ -75,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "humble-bundle-keys — Every key. One CSV.",
     description:
-      "Copy every game key in your Humble Bundle library into one CSV. Free, open-source command-line tool.",
+      "Copy every game key in your Humble Bundle library into one CSV. Free, open-source desktop app and command-line tool.",
   },
   alternates: {
     canonical: SITE_URL,
@@ -118,7 +119,7 @@ function StructuredData() {
       priceCurrency: "USD",
     },
     description:
-      "A command-line tool that copies every game key in a Humble Bundle library into a single CSV file.",
+      "A desktop app and command-line tool that copies every game key in a Humble Bundle library into a single CSV file.",
     url: SITE_URL,
     author: {
       "@type": "Person",
