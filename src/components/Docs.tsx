@@ -70,7 +70,7 @@ export function Docs() {
               rel="noopener noreferrer"
               className="link font-medium"
             >
-              what changed in 0.7.0
+              what changed in each release
             </a>
             .
           </p>
