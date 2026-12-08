@@ -47,10 +47,10 @@ export function Desktop() {
         <Image
           src="/desktop/app-main.png"
           width={1080}
-          height={800}
+          height={858}
           priority
           sizes="(min-width: 1024px) 75vw, 100vw"
-          alt="The Humble Bundle Keys window after an export: 12 keys saved, Pentiment first in Expiring soon with 9 days left, and the whole library in a table with 6 revealed, 4 unrevealed and 2 expired."
+          alt="The Humble Bundle Keys window after an export: 12 keys saved, Pentiment first in Expiring soon with 8 days left, and the whole library in a table with 6 revealed, 4 unrevealed and 2 expired."
           className="w-full border border-[#1b45b4] shadow-[0_30px_80px_-30px_rgba(10,20,60,0.6)] lg:w-[75%]"
         />
         <figcaption className="mt-3 text-[length:var(--step-small)] text-pale-muted">
@@ -95,7 +95,7 @@ export function Desktop() {
           <Image
             src="/desktop/app-unrevealed.png"
             width={1080}
-            height={800}
+            height={858}
             sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw"
             alt="The same window filtered to the 4 unrevealed keys, with May 2025 picked in the Reveal a Choice month panel because its key expires first."
             className="w-full border border-[#1b45b4] shadow-[0_30px_80px_-30px_rgba(10,20,60,0.6)]"
