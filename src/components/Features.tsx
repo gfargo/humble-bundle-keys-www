@@ -56,9 +56,9 @@ const ROWS: Row[] = [
         <Warn>Unrevealed keys expiring within 30 days</Warn>
         {"\n"}
         <Dim>{"Deadline    Days  Game"}</Dim>
-        {"\n2026-12-14     9  Pentiment\n"}
-        {"2026-12-28    23  Like a Dragon Gaiden\n"}
-        {"2027-01-01    27  Return of the Obra Dinn\n\n"}
+        {"\n2026-12-16     9  Pentiment\n"}
+        {"2026-12-30    23  Like a Dragon Gaiden\n"}
+        {"2027-01-03    27  Return of the Obra Dinn\n\n"}
         <Warn>
           Reveal these on Humble before the deadline, or run --browser-claim --membership-only
           &lt;month&gt; for each month.
@@ -84,7 +84,7 @@ const ROWS: Row[] = [
       <>
         <Dim>game_title, deadline, key_status</Dim>
         {"\n"}Cocoon, , <Ok>revealed</Ok>
-        {"\n"}Pentiment, 2026-12-14, <Warn>unrevealed</Warn>
+        {"\n"}Pentiment, 2026-12-16, <Warn>unrevealed</Warn>
         {"\n"}Dredge, 2025-10-24, <Dim>expired</Dim>
       </>
     ),
