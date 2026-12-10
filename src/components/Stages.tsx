@@ -52,7 +52,7 @@ const STAGES: Stage[] = [
         {"\n"}
         <Ok>Library path succeeded</Ok> — 1521 keys (1384 revealed){"\n\n"}
         <Warn>Unrevealed keys expiring within 30 days</Warn>
-        {"\n2026-12-14     9  Pentiment\n2026-12-28    23  Like a Dragon Gaiden"}
+        {"\n2026-12-16     9  Pentiment\n2026-12-30    23  Like a Dragon Gaiden"}
       </>
     ),
   },

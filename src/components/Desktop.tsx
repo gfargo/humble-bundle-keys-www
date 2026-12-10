@@ -46,11 +46,11 @@ export function Desktop() {
       <figure data-reveal className="mt-14">
         <Image
           src="/desktop/app-main.png"
-          width={1080}
+          width={1100}
           height={858}
           priority
           sizes="(min-width: 1024px) 75vw, 100vw"
-          alt="The Humble Bundle Keys window after an export: 12 keys saved, Pentiment first in Expiring soon with 8 days left, and the whole library in a table with 6 revealed, 4 unrevealed and 2 expired."
+          alt="The Humble Bundle Keys window after an export: 12 keys saved, Pentiment first in Expiring soon with its reveal deadline of 2026-12-16, Reveal key and Reveal month links on each row, and the whole library in a table with 6 revealed, 4 unrevealed and 2 expired."
           className="w-full border border-[#1b45b4] shadow-[0_30px_80px_-30px_rgba(10,20,60,0.6)] lg:w-[75%]"
         />
         <figcaption className="mt-3 text-[length:var(--step-small)] text-pale-muted">
@@ -76,6 +76,14 @@ export function Desktop() {
               </p>
             </li>
             <li>
+              <h3 className="display text-[length:var(--step-lead)] leading-none">Reveal one key</h3>
+              <p className="mt-2 max-w-[40ch]">
+                Every unrevealed key has a Reveal link. The app asks first, naming the game and its
+                bundle, and says which copy when a bundle lists a game twice. Titles open their page
+                on humblebundle.com (&uarr;).
+              </p>
+            </li>
+            <li>
               <h3 className="display text-[length:var(--step-lead)] leading-none">
                 Reveal a Choice month
               </h3>
@@ -93,15 +101,15 @@ export function Desktop() {
           className="col-span-12 md:col-span-6 lg:col-span-5 lg:col-start-8"
         >
           <Image
-            src="/desktop/app-unrevealed.png"
-            width={1080}
+            src="/desktop/app-reveal-key.png"
+            width={1100}
             height={858}
             sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw"
-            alt="The same window filtered to the 4 unrevealed keys, with May 2025 picked in the Reveal a Choice month panel because its key expires first."
+            alt="The app asking Reveal Pentiment? The dialog names May 2025 Humble Choice, says Humble then counts the game as claimed and that a browser window opens for a few seconds, and has Keep hidden focused next to a blue Reveal key button."
             className="w-full border border-[#1b45b4] shadow-[0_30px_80px_-30px_rgba(10,20,60,0.6)]"
           />
           <figcaption className="mt-3 text-[length:var(--step-small)] text-pale-muted">
-            Filtered to unrevealed keys, with a month picked to reveal.
+            The question before a single key is revealed. Keep hidden is the default.
           </figcaption>
         </figure>
       </div>
