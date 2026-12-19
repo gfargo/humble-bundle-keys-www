@@ -93,6 +93,15 @@ export function Desktop() {
                 left. A revealed key can&apos;t be hidden again.
               </p>
             </li>
+            <li>
+              <h3 className="display text-[length:var(--step-lead)] leading-none">
+                Reveal everything
+              </h3>
+              <p className="mt-2 max-w-[40ch]">
+                Reveal all unrevealed works through every bundle and month, soonest deadline first.
+                Each key is saved to the CSV as it&apos;s revealed, so Stop keeps what&apos;s done.
+              </p>
+            </li>
           </ul>
         </div>
         <figure
